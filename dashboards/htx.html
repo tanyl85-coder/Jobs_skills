@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTX job postings</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --o1: #0f4a96; --o2: #257de0; --o3: #84b9f3; --o1-ink: #ffffff; --o2-ink: #ffffff; --o3-ink: #0b0b0b;
+  --note: #fff7e6; --note-edge: #f2a600; --wash: rgba(37,125,224,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888;
+    --o1: #9dc8f7; --o2: #338ced; --o3: #1757ac; --o1-ink: #0b0b0b; --o2-ink: #ffffff; --o3-ink: #ffffff;
+    --note: #2a2110; --note-edge: #d28e05; --wash: rgba(51,140,237,0.12);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --o1: #9dc8f7; --o2: #338ced; --o3: #1757ac; --o1-ink: #0b0b0b; --o2-ink: #ffffff; --o3-ink: #ffffff;
+  --note: #2a2110; --note-edge: #d28e05; --wash: rgba(51,140,237,0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 20px; }
+nav a { color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--ring); background: var(--surface); }
+nav a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--axis); }
+h1 { font-size: 24px; line-height: 1.25; margin: 0 0 4px; font-weight: 650; }
+h2 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+.sub { color: var(--ink-2); margin: 0 0 18px; }
+.cap { color: var(--ink-2); margin: 0 0 14px; font-size: 13px; }
+.note { background: var(--note); border-left: 3px solid var(--note-edge); padding: 10px 14px;
+  border-radius: 6px; margin: 0 0 16px; }
+.note p { margin: 4px 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+@media (max-width: 520px) { .grid.two { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+.span { grid-column: 1 / -1; }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; }
+.tile .lbl { color: var(--ink-2); font-size: 13px; }
+.tile .val { font-size: 26px; font-weight: 600; line-height: 1.2; margin-top: 2px; }
+.tile .dl { color: var(--ink-2); font-size: 12.5px; margin-top: 2px; }
+.tile.hero .val { font-size: 52px; line-height: 1.05; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+/* ranked bars */
+.bars { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; column-gap: 12px; }
+.bars .row { display: contents; }
+.bars .name { padding: 4px 0; font-size: 13px; overflow-wrap: anywhere; }
+.bars .track { position: relative; display: flex; align-items: center; gap: 6px; min-height: 26px;
+  border-left: 1px solid var(--axis); padding-right: 40px; }
+.bars .bar { height: 14px; border-radius: 0 4px 4px 0; flex: none; }
+.bars .v { color: var(--ink-2); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hit { cursor: default; outline: none; }
+.hit:hover .bar, .hit:focus-visible .bar, .hit:hover .dot, .hit:focus-visible .dot { filter: brightness(1.12); }
+.hit:focus-visible { box-shadow: inset 0 0 0 2px var(--s1); border-radius: 4px; }
+/* grouped bars */
+.gbars .track { flex-direction: column; align-items: stretch; gap: 3px; padding: 6px 40px 6px 0; }
+.gbars .g { display: flex; align-items: center; gap: 6px; height: 13px; }
+.gbars .bar { height: 8px; }
+.gbars .v { font-size: 11.5px; }
+.gbars .name { padding: 6px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 12px; color: var(--ink-2); font-size: 12.5px; }
+/* segmented bar */
+.seg { display: flex; gap: 2px; height: 28px; margin: 6px 0 10px; }
+.seg > div { border-radius: 4px; display: flex; align-items: center; padding-left: 8px;
+  font-size: 12.5px; font-weight: 600; min-width: 0; white-space: nowrap; overflow: visible; }
+/* columns */
+.cols { display: flex; align-items: flex-end; gap: 18px; height: 170px; border-bottom: 1px solid var(--axis); padding: 0 8px; }
+.cols .c { flex: 1; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.cols .col { width: 24px; border-radius: 4px 4px 0 0; background: var(--s1); }
+.cols .cv { font-size: 12.5px; color: var(--ink); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.colx { display: flex; gap: 18px; padding: 6px 8px 0; }
+.colx span { flex: 1; max-width: 64px; text-align: center; color: var(--ink-2); font-size: 12px; }
+/* dumbbell */
+.db .track { padding-right: 52px; }
+.db .line { position: absolute; height: 2px; background: var(--axis); top: 50%; transform: translateY(-1px); }
+.db .dot { position: absolute; width: 12px; height: 12px; border-radius: 50%; top: 50%;
+  transform: translate(-6px, -6px); box-shadow: 0 0 0 2px var(--surface); }
+.db .plot { position: relative; flex: 1; height: 26px; }
+.db .v { position: absolute; right: 0; }
+.axisx { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; column-gap: 12px; color: var(--ink-2); font-size: 11.5px; }
+.axisx .ticks { position: relative; height: 16px; margin-right: 52px; }
+.axisx .ticks span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+/* tables */
+details { margin-top: 12px; }
+summary { color: var(--ink-2); cursor: pointer; font-size: 12.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 500; position: sticky; top: 0; background: var(--surface); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.tall { max-height: 560px; overflow: auto; }
+a { color: var(--s1); }
+.pill { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--ring); color: var(--ink-2); white-space: nowrap; }
+.pill .sw { width: 8px; height: 8px; margin-right: 5px; }
+input[type=search] { width: 100%; max-width: 360px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--axis); background: var(--surface); color: var(--ink); font: inherit; margin: 0 0 10px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+select { padding: 7px 8px; border-radius: 8px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); font: inherit; margin: 0 0 10px; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--ring); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px;
+  padding: 8px 10px; font-size: 12.5px; max-width: 280px; }
+#tip b { font-size: 15px; display: block; }
+#tip .k { display: flex; align-items: center; gap: 6px; }
+#tip .k i { width: 12px; height: 2px; display: inline-block; }
+footer { color: var(--ink-2); font-size: 12.5px; margin-top: 28px; }
+footer p { margin: 6px 0; }
+@media print { nav, input, select, details summary { display: none; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Dashboards"><a href="htx.html" aria-current=page>HTX</a><a href="govtech.html">GovTech</a><a href="dsta.html">DSTA</a><a href="consolidated.html">All three</a></nav>
+  <main id="app"></main>
+</div>
+<div id="tip" hidden></div>
+<script id="data" type="application/json">{"kind": "agency", "builtOn": "2026-12-01", "agency": {"slug": "htx", "short": "HTX", "name": "Home Team Science and Technology Agency", "total": 89, "smallN": false, "greenhouse": 0, "platforms": ["hrp"], "change": {"today": "2026-12-01", "prev": "2026-09-27", "first": "2026-09-03", "pulls": [{"date": "2026-09-03", "label": "3 Sep 2026", "n": 71}, {"date": "2026-09-06", "label": "6 Sep 2026", "n": 78}, {"date": "2026-09-27", "label": "27 Sep 2026", "n": 66}, {"date": "2026-12-01", "label": "1 Dec 2026", "n": 89}], "prevN": 66, "same": 0, "relisted": 51, "new": 38, "gone": 27, "everyPull": 25, "everyPullTitles": 25}, "combined": 68, "twoYear": 86, "dated": 89, "closing14": 77, "skillFamilies": [{"label": "Working with people", "n": 84}, {"label": "Delivery & product", "n": 71}, {"label": "Software engineering", "n": 61}, {"label": "Governance & assurance", "n": 57}, {"label": "Engineering & sciences", "n": 46}, {"label": "Infrastructure & operations", "n": 45}, {"label": "AI & data", "n": 41}, {"label": "Cloud & platform", "n": 39}, {"label": "Cybersecurity", "n": 34}], "skills": [{"label": "Communication", "group": "Working with people", "n": 67}, {"label": "Stakeholder management", "group": "Working with people", "n": 67}, {"label": "Analytical & problem solving", "group": "Working with people", "n": 55}, {"label": "ICT infrastructure", "group": "Infrastructure & operations", "n": 43}, {"label": "Testing & QA", "group": "Software engineering", "n": 39}, {"label": "Policy & governance", "group": "Governance & assurance", "n": 37}, {"label": "Working independently", "group": "Working with people", "n": 36}, {"label": "Vendor & procurement", "group": "Delivery & product", "n": 34}, {"label": "Cloud engineering", "group": "Cloud & platform", "n": 31}, {"label": "Compliance & audit", "group": "Governance & assurance", "n": 31}, {"label": "Electronics / hardware", "group": "Engineering & sciences", "n": 31}, {"label": "Solution architecture", "group": "Software engineering", "n": 31}, {"label": "Data analytics", "group": "AI & data", "n": 30}, {"label": "Product management", "group": "Delivery & product", "n": 30}, {"label": "Software development", "group": "Software engineering", "n": 30}, {"label": "Project management", "group": "Delivery & product", "n": 29}, {"label": "Risk management", "group": "Governance & assurance", "n": 29}, {"label": "Team leadership", "group": "Working with people", "n": 29}, {"label": "Cybersecurity", "group": "Cybersecurity", "n": 28}, {"label": "Budget & resource planning", "group": "Delivery & product", "n": 27}, {"label": "APIs & integration", "group": "Software engineering", "n": 25}, {"label": "DevOps / CI-CD", "group": "Cloud & platform", "n": 22}, {"label": "Generative AI / LLM", "group": "AI & data", "n": 22}, {"label": "Agile ways of working", "group": "Delivery & product", "n": 19}, {"label": "Machine learning", "group": "AI & data", "n": 19}, {"label": "Programming languages", "group": "Software engineering", "n": 19}, {"label": "Kubernetes / containers", "group": "Cloud & platform", "n": 18}, {"label": "Research & development", "group": "Engineering & sciences", "n": 17}, {"label": "Operational technology", "group": "Infrastructure & operations", "n": 13}, {"label": "Security governance", "group": "Cybersecurity", "n": 13}, {"label": "Systems engineering", "group": "Engineering & sciences", "n": 12}, {"label": "Threat & incident response", "group": "Cybersecurity", "n": 11}, {"label": "Infrastructure as code", "group": "Cloud & platform", "n": 9}, {"label": "Product design / UX", "group": "Software engineering", "n": 9}, {"label": "MLOps", "group": "AI & data", "n": 8}, {"label": "Systems administration", "group": "Infrastructure & operations", "n": 7}, {"label": "Computer vision", "group": "AI & data", "n": 5}, {"label": "Data engineering", "group": "AI & data", "n": 5}, {"label": "Site reliability", "group": "Cloud & platform", "n": 5}, {"label": "Forensics", "group": "Engineering & sciences", "n": 3}, {"label": "Data governance", "group": "AI & data", "n": 1}], "skillsAll": {"Machine learning": 19, "Data analytics": 30, "APIs & integration": 25, "Solution architecture": 31, "ICT infrastructure": 43, "Systems administration": 7, "Operational technology": 13, "Electronics / hardware": 31, "Systems engineering": 12, "Research & development": 17, "Project management": 29, "Vendor & procurement": 34, "Policy & governance": 37, "Compliance & audit": 31, "Stakeholder management": 67, "Communication": 67, "Working independently": 36, "Analytical & problem solving": 55, "Cloud engineering": 31, "Cybersecurity": 28, "Budget & resource planning": 27, "Security governance": 13, "Team leadership": 29, "Threat & incident response": 11, "Risk management": 29, "DevOps / CI-CD": 22, "Infrastructure as code": 9, "Testing & QA": 39, "Generative AI / LLM": 22, "MLOps": 8, "Kubernetes / containers": 18, "Programming languages": 19, "Data engineering": 5, "Product management": 30, "Software development": 30, "Product design / UX": 9, "Computer vision": 5, "Agile ways of working": 19, "Forensics": 3, "Site reliability": 5, "Data governance": 1}, "skillFamilyAll": {"Working with people": 84, "Delivery & product": 71, "Software engineering": 61, "Governance & assurance": 57, "Engineering & sciences": 46, "Infrastructure & operations": 45, "AI & data": 41, "Cloud & platform": 39, "Cybersecurity": 34}, "roleFamilies": [{"label": "Engineering", "n": 34}, {"label": "AI & data", "n": 19}, {"label": "Corporate & policy", "n": 15}, {"label": "Cybersecurity", "n": 8}, {"label": "Product", "n": 7}, {"label": "Programme & delivery", "n": 3}, {"label": "Science & forensics", "n": 2}, {"label": "Design", "n": 1}], "roleFamilyAll": {"Cybersecurity": 8, "Science & forensics": 2, "AI & data": 19, "Design": 1, "Product": 7, "Corporate & policy": 15, "Engineering": 34, "Programme & delivery": 3}, "seniority": [{"label": "Director / Head", "n": 16}, {"label": "Principal / Staff", "n": 1}, {"label": "Lead", "n": 59}, {"label": "Senior", "n": 12}, {"label": "Entry", "n": 0}, {"label": "No grade marker", "n": 1}], "postings": [{"title": "Deputy Director, AI R&D (LLM & Multimodal AI), Q Team CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/17964985/005056a3-53e2-1fd1-b8f8-963c17a8940d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Deputy Director, AI R&D (Language AI), xData", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241902/005056a3-53e2-1fd1-b9fb-5dee4319f40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Deputy Director, AI Security & Research, xCyber", "url": "https://jobs.careers.gov.sg/jobs/hrp/17965944/005056a3-53e2-1fd1-b8f8-80d82418340d", "closes": "2026-12-04", "days": 3, "family": "Cybersecurity", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Engineer / Lead Engineer (AI Solutions & Design), AI Central", "url": "https://jobs.careers.gov.sg/jobs/hrp/17966799/005056a3-53e2-1fd1-b8f8-27dfe82fb40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Engineer / Lead Engineer, Vision-AI R&D (AI Imaging), S&S CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/17862228/005056a3-53e2-1fd1-b8f8-4e780a0bf40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Head (Product Management), AI Products, xDigital", "url": "https://jobs.careers.gov.sg/jobs/hrp/17684668/005056a3-53e2-1fd1-b8f8-6d8e7915540d", "closes": "2026-12-04", "days": 3, "family": "Product", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Head, Cyber Threat Hunting, Tech Ops, xCyber", "url": "https://jobs.careers.gov.sg/jobs/hrp/17966009/005056a3-53e2-1fd1-b8f8-adc6ebc6140d", "closes": "2026-12-04", "days": 3, "family": "Cybersecurity", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Head, Cyber Threat Intelligence, Tech Ops, xCyber", "url": "https://jobs.careers.gov.sg/jobs/hrp/17578693/005056a3-53e2-1fd1-b8f8-7c5ccdcbb40d", "closes": "2026-12-04", "days": 3, "family": "Cybersecurity", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Head, Engineering, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231582/005056a3-d347-1fe1-b8fc-5fcc3d16a2c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Head, Product Management, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231579/005056a3-d347-1fe1-b8fc-59f378fb42c6", "closes": "2026-12-13", "days": 12, "family": "Product", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Head, Strategic Planning and Coordination, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231588/005056a3-d347-1fe1-b8fc-65204ea862c6", "closes": "2026-12-13", "days": 12, "family": "Corporate & policy", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer / Engineer, AI Training & Competency, AI Central", "url": "https://jobs.careers.gov.sg/jobs/hrp/17814349/005056a3-53e2-1fd1-b8f8-8c58382f940d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Central Services, ICT Infra", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229091/005056a3-53e2-1fd1-b8e3-82d04fac340d", "closes": "2026-12-02", "days": 1, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Civil Defence ICT Infra, ICT Infra Sustainment Centre", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229136/005056a3-53e2-1fd1-b8e3-aff44388d40d", "closes": "2026-12-02", "days": 1, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, IT Services Ops, Central Services, ICT Infra", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229154/005056a3-53e2-1fd1-b8e3-cffde7be540d", "closes": "2026-12-02", "days": 1, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Immigration & Checkpoints Infrastructure & Security", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229126/005056a3-53e2-1fd1-b8e3-9d0df8e0b40d", "closes": "2026-12-02", "days": 1, "family": "Cybersecurity", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Joint Application Infrastructure Services", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229140/005056a3-53e2-1fd1-b8e3-b6bdd4c5940d", "closes": "2026-12-02", "days": 1, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Joint DC Ops, Joint ICT Infra, ICT Infra", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229148/005056a3-53e2-1fd1-b8e3-be444ac7340d", "closes": "2026-12-02", "days": 1, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Operations and Policy, STRMO", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229132/005056a3-53e2-1fd1-b8e3-a4c7da80940d", "closes": "2026-12-02", "days": 1, "family": "Corporate & policy", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Ops Systems Engineering, Ops Systems [Post 1]", "url": "https://jobs.careers.gov.sg/jobs/hrp/18222820/005056a3-d347-1fe1-b8a4-4f463b3502c5", "closes": "2026-12-01", "days": 0, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/ Engineer, Policing Services, Ops Systems Sustainment Centre", "url": "https://jobs.careers.gov.sg/jobs/hrp/18228782/005056a3-53e2-1fd1-b8e1-5b06d10dd40d", "closes": "2026-12-02", "days": 1, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, AI Engineering, AI Products, xDigital", "url": "https://jobs.careers.gov.sg/jobs/hrp/17753312/005056a3-53e2-1fd1-b8f8-57d4ed86540d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, Coastal Systems, Ops System Engineering, PPMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231651/005056a3-d347-1fe1-b8fc-ab8b7301a2c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, Digital Engineering, Training Systems, MTPMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231661/005056a3-d347-1fe1-b8fc-cb8acb1f22c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, Infra, Intelligence Operational System & Infra, IPMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231610/005056a3-d347-1fe1-b8fc-7fa07cf7e2c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, Intelligence Devt, Intelligence Technology, Intel PMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231612/005056a3-d347-1fe1-b8fc-849f6451c2c6", "closes": "2026-12-13", "days": 12, "family": "Corporate & policy", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, MHQ Digital Solutions, MTPMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231622/005056a3-d347-1fe1-b8fc-a592e19ba2c6", "closes": "2026-12-13", "days": 12, "family": "Corporate & policy", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, Product Design, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231576/005056a3-d347-1fe1-b8fc-53a588e882c6", "closes": "2026-12-13", "days": 12, "family": "Design", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, Product Management, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231547/005056a3-d347-1fe1-b8fc-4f5edb3262c6", "closes": "2026-12-13", "days": 12, "family": "Product", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead Engineer/Engineer, Software Engineering, AI Products, xDigital", "url": "https://jobs.careers.gov.sg/jobs/hrp/17945000/005056a3-53e2-1fd1-b8f8-5e8091ec340d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Lead/Engineer, Immigration & Checkpoints Infras & Security, ICT Infra (Post 2)", "url": "https://jobs.careers.gov.sg/jobs/hrp/18229095/005056a3-53e2-1fd1-b8e3-9620abb9f40d", "closes": "2026-12-02", "days": 1, "family": "Cybersecurity", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Principal Engineer (Solution Architect), Engineering, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231618/005056a3-d347-1fe1-b8fc-8e44c2d962c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Principal / Staff", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Senior Forensic Scientist (Pharmacology), Forensics COE", "url": "https://jobs.careers.gov.sg/jobs/hrp/17978266/005056a3-d347-1fe1-b996-87863f64a2c6", "closes": "2026-12-04", "days": 3, "family": "Science & forensics", "band": "Senior", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Senior Manager (Critical Systems Governance/ Cybersecurity Directorate), Technol", "url": "https://jobs.careers.gov.sg/jobs/hrp/17984717/005056a3-53e2-1fd1-b8f8-720bab0f940d", "closes": "2026-12-04", "days": 3, "family": "Cybersecurity", "band": "Senior", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Senior Procurement Specialist/ Procurement Specialist, Central Procurement Offic", "url": "https://jobs.careers.gov.sg/jobs/hrp/18198746/005056a3-53e2-1fd1-b8fb-7583b935340d", "closes": "2026-12-03", "days": 2, "family": "Corporate & policy", "band": "Senior", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Senior Specialist/ Specialist (B&I – Project Management)", "url": "https://jobs.careers.gov.sg/jobs/hrp/18228389/005056a3-53e2-1fd1-b8de-4c41832cb40d", "closes": "2026-12-03", "days": 2, "family": "Programme & delivery", "band": "Senior", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Snr/Asst Director, Cyber Crisis Preparedness, Technology & Logistics Policy Div", "url": "https://jobs.careers.gov.sg/jobs/hrp/17960154/005056a3-53e2-1fd1-b8f8-669bb9fbd40d", "closes": "2026-12-04", "days": 3, "family": "Cybersecurity", "band": "Director / Head", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-03"}, {"title": "Head, Agentic Coding Platform, xCloud", "url": "https://jobs.careers.gov.sg/jobs/hrp/18234260/005056a3-53e2-1fd1-b997-83facb4d740d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-06"}, {"title": "Head, Cyber Development & Research, AI Security & Research, xCyber", "url": "https://jobs.careers.gov.sg/jobs/hrp/17778089/005056a3-53e2-1fd1-b8f8-a80911b2140d", "closes": "2026-12-04", "days": 3, "family": "Cybersecurity", "band": "Director / Head", "twoGrade": false, "status": "relisted", "firstSeen": "2026-09-06"}, {"title": "Lead Engineer/ Engineer, DevOps & MLOps (AI Platform), xCloud", "url": "https://jobs.careers.gov.sg/jobs/hrp/18234270/005056a3-53e2-1fd1-b997-94352bed940d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-06"}, {"title": "Lead Engineer/ Engineer, Hybrid Cloud Excellence, Cloud Engineering, xCloud", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241865/005056a3-53e2-1fd1-b9fb-47faaed1140d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-06"}, {"title": "Lead Engineer/ Engineer, MLOps / SRE (Developer Experience), xCloud", "url": "https://jobs.careers.gov.sg/jobs/hrp/18234276/005056a3-53e2-1fd1-b997-9fd7bd27b40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-06"}, {"title": "Lead Engineer/ Engineer, Ops Systems Sustainment Centre", "url": "https://jobs.careers.gov.sg/jobs/hrp/18228786/005056a3-53e2-1fd1-b8e1-60ce37a5740d", "closes": "2026-12-02", "days": 1, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-06"}, {"title": "Lead Engineer/ Engineer, Transmission & Transport, Mobile Core, xCDI", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241915/005056a3-53e2-1fd1-b9fb-704139ae940d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Lead Engineer/Engineer, Cloud Adoption, Cloud Programme, xCloud", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241868/005056a3-53e2-1fd1-b9fb-4fc40407940d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Lead/Engineer, Sensor Deployment, Wireless Access & Sensor Deployment, xCDI", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241921/005056a3-53e2-1fd1-b9fb-803a98f9b40d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Lead/Engineer, Wireless & Fixed Access, Wireless Access & Sensor Deployment,xCDI", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241907/005056a3-53e2-1fd1-b9fb-646b59e4140d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Manager / Senior Manager (Media), Strategic Comms", "url": "https://jobs.careers.gov.sg/jobs/hrp/18233606/005056a3-53e2-1fd1-b992-e78fe562140d", "closes": "2026-12-04", "days": 3, "family": "Corporate & policy", "band": "Senior", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Manager / Senior Manager (Resource Plans & Organisation), Plans & Strategy", "url": "https://jobs.careers.gov.sg/jobs/hrp/18233604/005056a3-53e2-1fd1-b992-dde26c2e740d", "closes": "2026-12-04", "days": 3, "family": "Corporate & policy", "band": "Senior", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Manager/Senior Manager, Content and Media, Strategic Communications", "url": "https://jobs.careers.gov.sg/jobs/hrp/18233365/005056a3-53e2-1fd1-b991-bbb243dcf40d", "closes": "2026-12-04", "days": 3, "family": "Corporate & policy", "band": "Senior", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Manager/Sr Manager, Country Engagement Group, Partnerships", "url": "https://jobs.careers.gov.sg/jobs/hrp/18228552/005056a3-d347-1fe1-b8df-5e37bfa382c6", "closes": "2026-12-02", "days": 1, "family": "Corporate & policy", "band": "Senior", "twoGrade": true, "status": "relisted", "firstSeen": "2026-09-27"}, {"title": "Assistant Director, Capability Development, Technology Policy Group", "url": "https://jobs.careers.gov.sg/jobs/hrp/18185581/005056a3-53e2-1fd1-b8f8-b62fab5f740d", "closes": "2026-12-04", "days": 3, "family": "Corporate & policy", "band": "Director / Head", "twoGrade": false, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Blast Engineer (Structural Engineer), PSS CoE (PED)", "url": "https://jobs.careers.gov.sg/jobs/hrp/18253249/005056a3-d347-1fe1-bb8b-a8b8b564a2c7", "closes": "2026-12-19", "days": 18, "family": "Engineering", "band": "No grade marker", "twoGrade": false, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Data Scientist / Senior Data Scientist, Risk Sensemaking Analytics, xData", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241860/005056a3-53e2-1fd1-b9fb-3ee7cd7df40d", "closes": "2026-12-04", "days": 3, "family": "Science & forensics", "band": "Senior", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Deputy Director, AI Software Engineering, AI Products", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241855/005056a3-53e2-1fd1-b9fb-35e90b21f40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Director / Head", "twoGrade": false, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Engineer / Lead Engineer, R&T, Aerial Systems, RAUS CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18226388/005056a3-53e2-1fd1-b8c9-7ca4da18f40d", "closes": "2026-12-31", "days": 30, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Engineer / Lead Engineer, Systems Engineering, Aerial Systems, RAUS CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18226469/005056a3-53e2-1fd1-b8c9-cf6cabc4d40d", "closes": "2026-12-31", "days": 30, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Engineer / Lead Engineer, Systems Engineering, R&T, Marine Systems, RAUS CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18228397/005056a3-53e2-1fd1-b8de-8115a3a7340d", "closes": "2026-12-31", "days": 30, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Head (AI Software Engineering), AI Products", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241873/005056a3-53e2-1fd1-b9fb-56c42b8df40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Director / Head", "twoGrade": false, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Head (Product Management), AI Products, HTxAI", "url": "https://jobs.careers.gov.sg/jobs/hrp/18126708/005056a3-53e2-1fd1-b8f8-773c987ed40d", "closes": "2026-12-04", "days": 3, "family": "Product", "band": "Director / Head", "twoGrade": false, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer (Product and Digital Transformation), Content Platform,", "url": "https://jobs.careers.gov.sg/jobs/hrp/17994332/005056a3-53e2-1fd1-b8ca-5e0dacaaf40d", "closes": "2026-12-04", "days": 3, "family": "Product", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer Agentic Platform, AI Platform, xCloud", "url": "https://jobs.careers.gov.sg/jobs/hrp/18234251/005056a3-53e2-1fd1-b997-70dab321b40d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer – Vehicle and Weapon Network Systems, VWS CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18228676/005056a3-53e2-1fd1-b8e0-5af2a200940d", "closes": "2026-12-31", "days": 30, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, AI Agent Engineer, Programme Planning Office", "url": "https://jobs.careers.gov.sg/jobs/hrp/17799006/005056a3-53e2-1fd1-b8f8-345a0c82740d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, AI Assurance, AI Central", "url": "https://jobs.careers.gov.sg/jobs/hrp/18109888/005056a3-53e2-1fd1-b8f8-b2d3c98af40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, AI Engineering, AI Products, Q Team CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18240917/005056a3-d347-1fe1-b9f5-a2d57617a2c6", "closes": "2026-12-31", "days": 30, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, AI R&D (LLM Alignment & Product), Q Team CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/17817635/005056a3-53e2-1fd1-b8f8-47785eb4d40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, AI R&D (LLM Alignment & Product), Q Team CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18240832/005056a3-d347-1fe1-b9f5-2db515c982c6", "closes": "2026-12-31", "days": 30, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, AI R&D (LLM Post Training), Q Team CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/17759275/005056a3-53e2-1fd1-b8f8-3bdab209940d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, AI R&D (LLM Post Training), Q Team CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18240791/005056a3-d347-1fe1-b9f4-cce0ab30a2c6", "closes": "2026-12-31", "days": 30, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, Counter-Unmanned Systems, RAUS CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18226530/005056a3-53e2-1fd1-b8df-ee053ae9140d", "closes": "2026-12-31", "days": 30, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, Ground Systems, RAUS COE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18228385/005056a3-53e2-1fd1-b8e0-1a599cd2940d", "closes": "2026-12-31", "days": 30, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer / Engineer, R&T, Robotics, Ground Systems, RAUS CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18226757/005056a3-53e2-1fd1-b8cb-bf9200f2940d", "closes": "2026-12-31", "days": 30, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/ Engineer, MLOps & AI Inference, AI Platform, xCloud", "url": "https://jobs.careers.gov.sg/jobs/hrp/18234253/005056a3-53e2-1fd1-b997-7a99080af40d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/ Engineer, Product Management, AI Products, HTxAI", "url": "https://jobs.careers.gov.sg/jobs/hrp/18146193/005056a3-53e2-1fd1-b8f8-410e6329340d", "closes": "2026-12-04", "days": 3, "family": "Product", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/ Engineering, Software Engineering, AI Products, HTxAI", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241823/005056a3-53e2-1fd1-b9fb-2e8d0be0d40d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": false, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, AI Engineering, AI Products, Q Team CoE", "url": "https://jobs.careers.gov.sg/jobs/hrp/18203787/005056a3-53e2-1fd1-b8f8-85d5fc77140d", "closes": "2026-12-04", "days": 3, "family": "AI & data", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Agile Development, ICPMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18257045/005056a3-53e2-1fd1-bba6-9256846af40e", "closes": "2026-12-13", "days": 12, "family": "Corporate & policy", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Digitalisation (Product Management), CDPMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231653/005056a3-d347-1fe1-b8fc-b289956762c6", "closes": "2026-12-13", "days": 12, "family": "Product", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Engineering, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231616/005056a3-d347-1fe1-b8fc-893104af22c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Programme Management Centre, PMG", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231539/005056a3-d347-1fe1-b8fc-45d9a13582c6", "closes": "2026-12-13", "days": 12, "family": "Programme & delivery", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Programme Planning Office, Enterprise Group", "url": "https://jobs.careers.gov.sg/jobs/hrp/17596766/005056a3-53e2-1fd1-b8f8-2282f879940d", "closes": "2026-12-04", "days": 3, "family": "Programme & delivery", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Software Development, Data, Intel PMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231602/005056a3-d347-1fe1-b8fc-6e759869e2c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Software Development, QA, Intel PMC", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231604/005056a3-d347-1fe1-b8fc-73369adac2c6", "closes": "2026-12-13", "days": 12, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead Engineer/Engineer, Standards & Governance, xCode", "url": "https://jobs.careers.gov.sg/jobs/hrp/18231592/005056a3-d347-1fe1-b8fc-68c872ed82c6", "closes": "2026-12-13", "days": 12, "family": "Corporate & policy", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Lead/Engineer, Sensemaking Application, Sensors & Sensemaking Masterplan", "url": "https://jobs.careers.gov.sg/jobs/hrp/18241917/005056a3-53e2-1fd1-b9fb-77bc8792f40d", "closes": "2026-12-04", "days": 3, "family": "Engineering", "band": "Lead", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Manager/Senior Manager, Workspace Experience, Corporate & Finance", "url": "https://jobs.careers.gov.sg/jobs/hrp/18234203/005056a3-53e2-1fd1-b997-1699f8ad140d", "closes": "2026-12-04", "days": 3, "family": "Corporate & policy", "band": "Senior", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Senior Manager, (Internal Comms & Engagement), Strategic Communications", "url": "https://jobs.careers.gov.sg/jobs/hrp/18233373/005056a3-53e2-1fd1-b991-c55a3c46540d", "closes": "2026-12-04", "days": 3, "family": "Corporate & policy", "band": "Senior", "twoGrade": false, "status": "new", "firstSeen": "2026-12-01"}, {"title": "Specialist/Senior Specialist (Technical Competency & Course Management), HR, HTX", "url": "https://jobs.careers.gov.sg/jobs/hrp/18240899/005056a3-53e2-1fd1-b9f5-89351b63540d", "closes": "2026-12-09", "days": 8, "family": "Corporate & policy", "band": "Senior", "twoGrade": true, "status": "new", "firstSeen": "2026-12-01"}]}}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const app = document.getElementById("app");
+const tip = document.getElementById("tip");
+const SERIES = { htx: "var(--s1)", govtech: "var(--s2)", dsta: "var(--s3)" };
+const STATUS = [
+  ["same", "Same job ID as last pull", "var(--o1)", "var(--o1-ink)"],
+  ["relisted", "Title seen before, new job ID", "var(--o2)", "var(--o2-ink)"],
+  ["new", "Title never seen before", "var(--o3)", "var(--o3-ink)"],
+];
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "style") n.style.cssText = v;
+    else if (k === "class") n.className = v;
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+}
+const pct = (n, t) => (t ? Math.round((100 * n) / t) : 0);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const sw = (c) => el("span", { class: "sw", style: `background:${c}` });
+
+/* Tooltip: values lead, labels follow; same on hover and keyboard focus. */
+function bindTip(node, rows) {
+  node.classList.add("hit");
+  node.tabIndex = 0;
+  const show = (x, y) => {
+    tip.replaceChildren();
+    for (const r of rows()) {
+      tip.append(el("b", {}, r.value));
+      tip.append(el("div", { class: "k" }, r.color ? el("i", { style: `background:${r.color}` }) : null, r.label));
+    }
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(x + 14, innerWidth - w - 8) + "px";
+    tip.style.top = Math.max(8, Math.min(y + 14, innerHeight - h - 8)) + "px";
+  };
+  node.addEventListener("pointermove", (e) => show(e.clientX, e.clientY));
+  node.addEventListener("pointerleave", () => (tip.hidden = true));
+  node.addEventListener("focus", () => { const b = node.getBoundingClientRect(); show(b.left + b.width / 2, b.bottom); });
+  node.addEventListener("blur", () => (tip.hidden = true));
+}
+
+function tableView(head, rows, numericFrom = 1) {
+  return el("details", {}, el("summary", {}, "Show as table"),
+    el("div", { class: "scroll" }, el("table", {},
+      el("thead", {}, el("tr", {}, head.map((h, i) => el("th", { class: i >= numericFrom ? "n" : null }, h)))),
+      el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c, i) => el("td", { class: i >= numericFrom ? "n" : null }, c))))))));
+}
+
+function card(title, caption, ...body) {
+  return el("section", { class: "card" }, el("h2", {}, title), caption ? el("p", { class: "cap" }, caption) : null, ...body);
+}
+
+function tile(label, value, detail, opts = {}) {
+  return el("div", { class: "tile" + (opts.hero ? " hero" : "") },
+    el("div", { class: "lbl" }, opts.swatch ? sw(opts.swatch) : null, label),
+    el("div", { class: "val" }, value),
+    detail ? el("div", { class: "dl" }, detail) : null);
+}
+
+/* Ranked horizontal bars, one series. rows: {label, n}; total = share base. */
+function rankedBars(rows, total, color, unit = "postings") {
+  const max = Math.max(1, ...rows.map((r) => r.n));
+  const box = el("div", { class: "bars", role: "list" });
+  for (const r of rows) {
+    const share = pct(r.n, total);
+    const track = el("div", { class: "track" },
+      el("div", { class: "bar", style: `width:${(84 * r.n) / max}%;background:${color}` }),
+      el("span", { class: "v" }, `${share}%`));
+    const row = el("div", { class: "row", role: "listitem" }, el("div", { class: "name" }, r.label), track);
+    bindTip(track, () => [{ value: `${share}%`, label: `${r.label} — ${r.n} of ${total} ${unit}`, color }]);
+    box.append(row);
+  }
+  return box;
+}
+
+/* Grouped horizontal bars: rows {label, values:{slug:share}}, series [{slug, short}]. */
+function groupedBars(rows, series, detail) {
+  const box = el("div", { class: "bars gbars", role: "list" });
+  for (const r of rows) {
+    const track = el("div", { class: "track" },
+      series.map((s) => el("div", { class: "g" },
+        el("div", { class: "bar", style: `width:${0.84 * r.values[s.slug]}%;background:${SERIES[s.slug]}` }),
+        el("span", { class: "v" }, `${r.values[s.slug]}%`))));
+    bindTip(track, () => series.map((s) => ({ value: `${r.values[s.slug]}%`, label: `${s.short} — ${detail(r, s)}`, color: SERIES[s.slug] })));
+    box.append(el("div", { class: "row", role: "listitem" }, el("div", { class: "name" }, r.label), track));
+  }
+  return box;
+}
+
+function legend(series) {
+  return el("div", { class: "legend" }, series.map((s) => el("span", {}, sw(SERIES[s.slug]), `${s.short} (n=${s.total})`)));
+}
+
+/* ---------------- agency dashboard ---------------- */
+function renderAgency(m) {
+  const c = m.change;
+  const prevLabel = c.prev ? fmtDate(c.prev) : null;
+  app.append(el("h1", {}, `${m.short} job postings`));
+  app.append(el("p", { class: "sub" }, `${m.name} · live on Careers@Gov as at ${fmtDate(c.today)} · built ${fmtDate(D.builtOn)}`));
+
+  const notes = [];
+  if (m.smallN) notes.push(`Only ${m.total} postings. One posting moves a share by ${Math.round(100 / m.total)} points — read the counts, not the percentages.`);
+  if (m.greenhouse) notes.push(`${m.greenhouse} of ${m.total} postings come through Greenhouse, which publishes no closing date, field or employment type. Skills are read from the full posting text, team description included.`);
+  if (m.slug === "dsta") notes.push("DSTA routes most engineering hiring outside Careers@Gov. These postings are not a picture of its technical demand.");
+  notes.push("Counts are postings, not vacancies: the same role can be closed and re-posted under a new job ID.");
+  app.append(el("div", { class: "note" }, notes.map((t) => el("p", {}, t))));
+
+  const delta = c.prevN != null ? `${c.prevN < m.total ? "+" : ""}${m.total - c.prevN} since ${prevLabel} (${c.prevN})` : "first pull";
+  const kpis = el("div", { class: "kpis" },
+    tile("Postings live", m.total, delta, { hero: true }),
+    c.prev ? tile(`Same job ID as ${prevLabel}`, c.same, `${pct(c.same, m.total)}% of today's postings`) : null,
+    c.prev ? tile("Re-posted under a new job ID", c.relisted, "title advertised in an earlier pull") : null,
+    c.prev ? tile("New titles", c.new, `not seen in any pull since ${fmtDate(c.first)}`) : null,
+    c.pulls.length > 2 ? tile(`Titles open in every pull since ${fmtDate(c.first)}`, c.everyPullTitles, `${c.pulls.length} pulls — the hardest to fill`) : null,
+    tile("Advertise two grades at once", `${pct(m.combined, m.total)}%`, `${m.combined} of ${m.total} titles`),
+    tile("State a two-year contract", `${pct(m.twoYear, m.total)}%`, m.slug === "htx" ? "first contract, then assessed for tenure" : `${m.twoYear} of ${m.total} postings`),
+    m.dated ? tile("Closing in the next 14 days", m.closing14, `of ${m.dated} with a published closing date`) : tile("Closing date published", 0, "the platform does not publish one"),
+  );
+  app.append(kpis);
+
+  const g = el("div", { class: "grid" });
+  app.append(g);
+
+  if (c.prev) {
+    const parts = STATUS.map(([k, label, color, ink]) => ({ k, label, color, ink, n: c[k] }));
+    const seg = el("div", { class: "seg", role: "img", "aria-label": parts.map((p) => `${p.label}: ${p.n}`).join(", ") });
+    for (const p of parts) {
+      if (!p.n) continue;
+      const w = (100 * p.n) / m.total;
+      const b = el("div", { style: `flex:${p.n} 1 0;background:${p.color};color:${p.ink}` }, w >= 9 ? String(p.n) : "");
+      bindTip(b, () => [{ value: `${p.n} (${pct(p.n, m.total)}%)`, label: p.label, color: p.color }]);
+      seg.append(b);
+    }
+    g.append(el("section", { class: "card span" },
+      el("h2", {}, `What changed since ${prevLabel}`),
+      el("p", { class: "cap" }, `Today's ${m.total} postings, by how they relate to earlier pulls. ${c.gone} title${c.gone === 1 ? "" : "s"} listed on ${prevLabel} ${c.gone === 1 ? "is" : "are"} no longer advertised.`),
+      seg,
+      el("div", { class: "legend" }, parts.map((p) => el("span", {}, sw(p.color), p.label))),
+      tableView(["Status", "Postings", "Share"], parts.map((p) => [p.label, p.n, `${pct(p.n, m.total)}%`]))));
+  }
+
+  if (c.pulls.length > 2) {
+    const max = Math.max(...c.pulls.map((p) => p.n));
+    const cols = el("div", { class: "cols" });
+    for (const p of c.pulls) {
+      const col = el("div", { class: "c" }, el("div", { class: "cv" }, p.n), el("div", { class: "col", style: `height:${(130 * p.n) / max}px` }));
+      bindTip(col, () => [{ value: `${p.n} postings`, label: `Pulled ${p.label}`, color: "var(--s1)" }]);
+      cols.append(col);
+    }
+    g.append(card("Postings at each pull", "Live postings on the day each snapshot was taken.",
+      cols, el("div", { class: "colx" }, c.pulls.map((p) => el("span", {}, p.label.replace(/ \d{4}$/, "")))),
+      tableView(["Pulled", "Postings"], c.pulls.map((p) => [p.label, p.n]))));
+  }
+
+  g.append(card("Skill families asked for", `Share of the ${m.total} postings mentioning at least one skill in the family.`,
+    rankedBars(m.skillFamilies, m.total, "var(--s1)"),
+    tableView(["Skill family", "Postings", "Share"], m.skillFamilies.map((r) => [r.label, r.n, `${pct(r.n, m.total)}%`]))));
+
+  const top = m.skills.slice(0, 15);
+  g.append(card("Top 15 individual skills", "Dictionary matching on the posting text, boilerplate removed.",
+    rankedBars(top, m.total, "var(--s1)"),
+    tableView(["Skill", "Family", "Postings", "Share"], m.skills.map((r) => [r.label, r.group, r.n, `${pct(r.n, m.total)}%`]), 2)));
+
+  g.append(card("Role family, from the job title", "What kind of role is being advertised.",
+    rankedBars(m.roleFamilies, m.total, "var(--s1)"),
+    tableView(["Role family", "Postings", "Share"], m.roleFamilies.map((r) => [r.label, r.n, `${pct(r.n, m.total)}%`]))));
+
+  g.append(card("Seniority, from the job title", "Highest grade named in the title. Two-grade titles count at the higher grade.",
+    rankedBars(m.seniority, m.total, "var(--s1)"),
+    tableView(["Band", "Postings", "Share"], m.seniority.map((r) => [r.label, r.n, `${pct(r.n, m.total)}%`]))));
+
+  g.append(postingsCard(m));
+  app.append(footer());
+}
+
+function postingsCard(m) {
+  const q = el("input", { type: "search", placeholder: `Search ${m.total} titles`, "aria-label": "Search titles" });
+  const fam = el("select", { "aria-label": "Role family" }, el("option", { value: "" }, "All role families"),
+    [...new Set(m.postings.map((p) => p.family))].sort().map((f) => el("option", { value: f }, f)));
+  const st = el("select", { "aria-label": "Status" }, el("option", { value: "" }, "Any status"),
+    STATUS.map(([k, label]) => el("option", { value: k }, label)));
+  const body = el("tbody", {});
+  const count = el("span", { class: "cap" });
+  const statusOf = Object.fromEntries(STATUS.map(([k, label, color]) => [k, { label, color }]));
+  const draw = () => {
+    const term = q.value.trim().toLowerCase();
+    const rows = m.postings.filter((p) => (!term || p.title.toLowerCase().includes(term)) && (!fam.value || p.family === fam.value) && (!st.value || p.status === st.value));
+    body.replaceChildren(...rows.map((p) => {
+      const s = statusOf[p.status];
+      const title = p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer" }, p.title) : p.title;
+      return el("tr", {},
+        el("td", {}, title),
+        el("td", {}, p.family),
+        el("td", {}, p.band, p.twoGrade ? el("div", { class: "cap", style: "margin:0" }, "two grades") : null),
+        el("td", {}, fmtDate(p.firstSeen)),
+        el("td", {}, el("span", { class: "pill" }, sw(s.color), s.label)),
+        el("td", {}, p.closes ? fmtDate(p.closes) : "—"));
+    }));
+    count.textContent = `${rows.length} of ${m.postings.length} shown`;
+  };
+  [q, fam, st].forEach((n) => n.addEventListener("input", draw));
+  draw();
+  return el("section", { class: "card span" },
+    el("h2", {}, "Every posting"),
+    el("p", { class: "cap" }, `Oldest first by the earliest pull the title appears in. Pulls began ${fmtDate(m.change.first)}, so "${fmtDate(m.change.first)}" means open at least since then — possibly longer. The top of the list is what has stayed open longest.`),
+    el("div", { class: "filters" }, q, fam, st, count),
+    el("div", { class: "scroll tall" }, el("table", {},
+      el("thead", {}, el("tr", {}, ["Title", "Role family", "Seniority", "In pulls since", "Status", "Closes"].map((h) => el("th", {}, h)))),
+      body)));
+}
+
+/* ---------------- consolidated dashboard ---------------- */
+function renderConsolidated() {
+  const ag = D.agencies;
+  const series = ag.map((a) => ({ slug: a.slug, short: a.short, total: a.total }));
+  const today = ag[0].change.today;
+  app.append(el("h1", {}, "HTX, GovTech and DSTA job postings"));
+  app.append(el("p", { class: "sub" }, `Three agencies side by side · live on Careers@Gov as at ${fmtDate(today)} · built ${fmtDate(D.builtOn)}`));
+  app.append(el("div", { class: "note" },
+    el("p", {}, el("strong", {}, "Before comparing: "), "every figure is a share of that agency's own postings. Posting counts are not hiring volume — agencies route different shares of their hiring through Careers@Gov."),
+    el("p", {}, "GovTech posts through Greenhouse, which leaves field, employment type and closing date blank, so only job titles and posting text are compared. Its postings also run longer, which nudges its skill mentions up slightly; compare the shape of each agency, not small gaps."),
+    el("p", {}, `DSTA has ${ag.find((a) => a.slug === "dsta").total} postings and is shown for completeness only.`)));
+
+  app.append(el("div", { class: "kpis" }, ag.map((a) => {
+    const c = a.change;
+    const d = c.prevN != null ? `${c.prevN < a.total ? "+" : ""}${a.total - c.prevN} since ${fmtDate(c.prev)}` : "";
+    return tile(`${a.short} postings live`, a.total, d, { swatch: SERIES[a.slug] });
+  })));
+
+  const g = el("div", { class: "grid two" });
+  app.append(g);
+
+  const roles = D.roleOrder.map((f) => ({ label: f, values: Object.fromEntries(ag.map((a) => [a.slug, pct(a.roleFamilyAll[f] || 0, a.total)])) }))
+    .filter((r) => Object.values(r.values).some((v) => v > 0));
+  g.append(card("Role family, from the job title", "What kind of role each agency is advertising.",
+    legend(series),
+    groupedBars(roles, series, (r, s) => `${ag.find((a) => a.slug === s.slug).roleFamilyAll[r.label] || 0} of ${s.total} postings`),
+    tableView(["Role family", ...series.map((s) => s.short)], roles.map((r) => [r.label, ...series.map((s) => `${r.values[s.slug]}%`)]))));
+
+  const fams = D.familyOrder.map((f) => ({ label: f, values: Object.fromEntries(ag.map((a) => [a.slug, pct(a.skillFamilyAll[f] || 0, a.total)])) }));
+  g.append(card("Skill families asked for", "Share of postings mentioning at least one skill in the family.",
+    legend(series),
+    groupedBars(fams, series, (r, s) => `${ag.find((a) => a.slug === s.slug).skillFamilyAll[r.label] || 0} of ${s.total} postings`),
+    tableView(["Skill family", ...series.map((s) => s.short)], fams.map((r) => [r.label, ...series.map((s) => `${r.values[s.slug]}%`)]))));
+
+  g.append(dumbbellCard(ag));
+
+  const offer = el("div", { class: "scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, ["", ...series.map((s) => s.short)].map((h, i) => el("th", { class: i ? "n" : null }, i ? el("span", {}, sw(SERIES[series[i - 1].slug]), h) : h)))),
+    el("tbody", {},
+      el("tr", {}, el("td", {}, "Advertise two grades at once"), ag.map((a) => el("td", { class: "n" }, `${pct(a.combined, a.total)}%`))),
+      el("tr", {}, el("td", {}, "State a two-year contract"), ag.map((a) => el("td", { class: "n" }, `${pct(a.twoYear, a.total)}%`))),
+      el("tr", {}, el("td", {}, "Publish a closing date"), ag.map((a) => el("td", { class: "n" }, `${pct(a.dated, a.total)}%`))))));
+  g.append(el("section", { class: "card span" }, el("h2", {}, "How the roles are offered"),
+    el("p", { class: "cap" }, "From titles and posting text. HTX's two-year contract is a first contract before tenure; GovTech's are fixed-term roles."), offer));
+
+  const churn = el("div", { class: "scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, ["", "Live", "Same job ID", "Re-posted, new ID", "New title", "Titles gone"].map((h, i) => el("th", { class: i ? "n" : null }, h)))),
+    el("tbody", {}, ag.map((a) => {
+      const c = a.change;
+      return el("tr", {}, el("td", {}, sw(SERIES[a.slug]), `${a.short} vs ${c.prev ? fmtDate(c.prev) : "—"}`),
+        [a.total, `${c.same} (${pct(c.same, a.total)}%)`, `${c.relisted} (${pct(c.relisted, a.total)}%)`, `${c.new} (${pct(c.new, a.total)}%)`, c.gone].map((v) => el("td", { class: "n" }, v)));
+    }))));
+  g.append(el("section", { class: "card span" }, el("h2", {}, "What changed since the last pull"),
+    el("p", { class: "cap" }, "HTX closes postings and re-posts the same titles under new job IDs; GovTech keeps postings open. So a falling HTX job-ID count is not a sign the roles were filled."),
+    churn));
+
+  app.append(footer());
+}
+
+function dumbbellCard(ag) {
+  const h = ag.find((a) => a.slug === "htx"), gt = ag.find((a) => a.slug === "govtech");
+  const rows = Object.keys(D.skillGroups).map((s) => ({ label: s, a: pct(h.skillsAll[s] || 0, h.total), b: pct(gt.skillsAll[s] || 0, gt.total) }))
+    .sort((x, y) => Math.abs(y.a - y.b) - Math.abs(x.a - x.b)).slice(0, 12);
+  const max = Math.min(100, Math.ceil(Math.max(...rows.flatMap((r) => [r.a, r.b])) / 20) * 20);
+  const pos = (v) => `${(100 * v) / max}%`;
+  const box = el("div", { class: "bars db", role: "list" });
+  for (const r of rows) {
+    const lo = Math.min(r.a, r.b), hi = Math.max(r.a, r.b);
+    const plot = el("div", { class: "plot" },
+      el("div", { class: "line", style: `left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})` }),
+      el("div", { class: "dot", style: `left:${pos(r.a)};background:${SERIES.htx}` }),
+      el("div", { class: "dot", style: `left:${pos(r.b)};background:${SERIES.govtech}` }));
+    const lead = r.a > r.b ? "HTX" : "GovTech";
+    const ratio = Math.min(r.a, r.b) ? `×${(Math.max(r.a, r.b) / Math.min(r.a, r.b)).toFixed(1).replace(/\.0$/, "")}` : "only";
+    const track = el("div", { class: "track" }, plot, el("span", { class: "v" }, `${lead} ${ratio}`));
+    bindTip(track, () => [
+      { value: `${r.a}%`, label: `HTX — ${h.skillsAll[r.label] || 0} of ${h.total}`, color: SERIES.htx },
+      { value: `${r.b}%`, label: `GovTech — ${gt.skillsAll[r.label] || 0} of ${gt.total}`, color: SERIES.govtech }]);
+    box.append(el("div", { class: "row", role: "listitem" }, el("div", { class: "name" }, r.label), track));
+  }
+  const ticks = el("div", { class: "axisx" }, el("span"), el("div", { class: "ticks" },
+    [0, 0.25, 0.5, 0.75, 1].map((f) => el("span", { style: `left:${100 * f}%` }, `${Math.round(max * f)}%`))));
+  return el("section", { class: "card span" },
+    el("h2", {}, "Where HTX and GovTech ask for different things"),
+    el("p", { class: "cap" }, "The 12 skills with the widest gap, by share of each agency's postings. GovTech builds software in product teams; HTX buys, integrates and runs systems for operational users. DSTA is left out — too few postings to compare."),
+    el("div", { class: "legend" }, el("span", {}, sw(SERIES.htx), `HTX (n=${h.total})`), el("span", {}, sw(SERIES.govtech), `GovTech (n=${gt.total})`)),
+    box, ticks,
+    tableView(["Skill", "HTX", "GovTech", "Gap"], rows.map((r) => [r.label, `${r.a}%`, `${r.b}%`, `${r.a > r.b ? "+" : ""}${r.a - r.b} pts`])));
+}
+
+function footer() {
+  return el("footer", {},
+    el("p", {}, "Source: Careers@Gov open dataset (github.com/opengovsg/careersgovsg-jobs-data). Built by agency-jobs/build-dashboards.py."),
+    el("p", {}, "Skills are dictionary matching on posting text after each agency's boilerplate is removed: a skill worded differently scores zero. Role family, seniority and two-grade flags are read from job titles; checked against 100 hand-labelled titles (96–100% agreement)."),
+    el("p", {}, "Posting text is written to attract applicants. It describes the role as advertised, not necessarily the work."));
+}
+
+if (D.kind === "agency") renderAgency(D.agency); else renderConsolidated();
+</script>
+</body>
+</html>
