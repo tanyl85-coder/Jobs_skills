@@ -25,6 +25,18 @@ dsta,2026-12-01,18058748,005056a3-d347-1fe1-ac9a-7386fe93e2bd,Software Developme
 dsta,2026-12-01,17544444,005056a3-53e2-1fd1-a9ba-3a6f897a7408,Software Engineer (Data Services and Applications)
 dsta,2026-12-01,15719225,005056a3-53e2-1fd1-a9ba-6a112b74b408,Software Engineer (Intelligence Analysis Applications Development)
 dsta,2026-12-01,17931779,005056a3-d347-1fe1-a5aa-4c1efcbac2ad,Software Engineer (Signal Analysis Applications Development)
+dsta,2026-12-16,18223197,005056a3-d347-1fe1-b8ad-0dac1cef42c5,"Assistant Director / Senior Assistant Director (Strategic Plans), Corporate Plan"
+dsta,2026-12-16,18116803,005056a3-d347-1fe1-b8ff-b8d46cdc02c6,"Executive, Internal Audit"
+dsta,2026-12-16,18232167,005056a3-d347-1fe1-b8ff-a5150acac2c6,"Manager / Senior Manager (Technology Audit), Internal Audit"
+dsta,2026-12-16,17655340,005056a3-53e2-1fd1-a9b9-e2e43978f408,Modelling & Simulation Software Engineer
+dsta,2026-12-16,18069126,005056a3-d347-1fe1-ace5-1b6ab989c2be,Robotics-AI Engineer
+dsta,2026-12-16,18122866,005056a3-d347-1fe1-b0bd-707c86d082bf,Senior Manager / Assistant Director (Financial & Management Accounting)
+dsta,2026-12-16,18249207,005056a3-d347-1fe1-bac7-9f4316f1c2c6,Senior Manager / Assistant Director (Quality Management System Improvement)
+dsta,2026-12-16,18124292,005056a3-d347-1fe1-b0c4-843f00cfc2bf,"Senior Manager, Centre for Info Mgmt (CIM), Corp Planning & Services"
+dsta,2026-12-16,18058748,005056a3-d347-1fe1-ac9a-7386fe93e2bd,Software Development Engineer (C3D Programme Centre)
+dsta,2026-12-16,17544444,005056a3-53e2-1fd1-a9ba-3a6f897a7408,Software Engineer (Data Services and Applications)
+dsta,2026-12-16,15719225,005056a3-53e2-1fd1-a9ba-6a112b74b408,Software Engineer (Intelligence Analysis Applications Development)
+dsta,2026-12-16,17931779,005056a3-d347-1fe1-a5aa-4c1efcbac2ad,Software Engineer (Signal Analysis Applications Development)
 govtech,2026-09-27,4006317201,,AI Programme Manager
 govtech,2026-09-27,4004028201,,Agency Chief Information Security Officer
 govtech,2026-09-27,4001891201,,"Assistant / Deputy Director, GDT - GPO"
@@ -564,6 +576,284 @@ govtech,2026-12-01,4006009201,,"Staff/ Senior Data Scientist, Multimodal AI, AI 
 govtech,2026-12-01,4009591201,,Systems Engineer (OT Policy & Service Journey)
 govtech,2026-12-01,4005036201,,"Technical Lead, ECMP, BookingSG"
 govtech,2026-12-01,4007712201,,"UX Designer, Health Promotion Board"
+govtech,2026-12-16,4006317201,,AI Programme Manager
+govtech,2026-12-16,4004028201,,Agency Chief Information Security Officer
+govtech,2026-12-16,4010093201,,Agency Chief Information Security Officer
+govtech,2026-12-16,4001887201,,"Assistant Director / Senior Manager, AI Strategy and Plans"
+govtech,2026-12-16,4003965201,,"Assistant Director, Design Management - Ministry of Foreign Affairs (MFA)"
+govtech,2026-12-16,4008790201,,"Assistant Director, Design Management / Lead Designer - Digital Academy"
+govtech,2026-12-16,4007280201,,"Assistant Director, Design Management / Lead Designer, Skills & Workforce Development Agency (SWDA)"
+govtech,2026-12-16,4006303201,,"Assistant Director, Engineering Management (BCA)"
+govtech,2026-12-16,4006413201,,"Assistant Director, Engineering Management, GeBIZ X"
+govtech,2026-12-16,4010417201,,"Assistant Director, Engineering Management, MOE IHL AI Capability Enablement Team"
+govtech,2026-12-16,4010369201,,"Assistant Director, Engineering Management, MOF"
+govtech,2026-12-16,4006724201,,"Assistant Director, Engineering Management, RSAF"
+govtech,2026-12-16,4007294201,,"Assistant Director, Engineering Manager (Salesforce), Ministry of Education"
+govtech,2026-12-16,4007943201,,"Assistant Director, Engineering Manager, BizSG"
+govtech,2026-12-16,4001655201,,"Assistant Director, Engineering Manager, Data & AI (National Environment Agency)"
+govtech,2026-12-16,4006305201,,"Assistant Director, Engineering Manager, Infocomm Media Development Authority"
+govtech,2026-12-16,4005816201,,"Assistant Director, Engineering Manager, Ministry of Education"
+govtech,2026-12-16,4009689201,,"Assistant Director, Engineering Manager, Ministry of Manpower"
+govtech,2026-12-16,4006628201,,"Assistant Director, Engineering Manager, National Environment Agency (NEA)"
+govtech,2026-12-16,4005474201,,"Assistant Director, Engineering Manager, Singpass"
+govtech,2026-12-16,4004940201,,"Assistant Director, Engineering Manager, Skills and Workforce Development"
+govtech,2026-12-16,4009996201,,"Assistant Director, Infrastructure Engineering Management, TIC"
+govtech,2026-12-16,4007843201,,"Assistant Director, Programme Management - Government Productivity Engineering (GPE)"
+govtech,2026-12-16,4006102201,,"Assistant Director, Programme Management - Singapore Customs"
+govtech,2026-12-16,4003664201,,"Assistant Director, Programme Management, MCCY"
+govtech,2026-12-16,4010438201,,"Assistant Director, Programme Manager- AI GTM Lead"
+govtech,2026-12-16,4003413201,,"Assistant/ Deputy Director, Engineering Management - Healthcare Tech"
+govtech,2026-12-16,4007033201,,CVDP Triage Team Lead
+govtech,2026-12-16,4010096201,,"Creative Technologist (Design), Consulting"
+govtech,2026-12-16,4007972201,,Creative Technologist - Giant Robots Labs
+govtech,2026-12-16,4009603201,,Cybersecurity Engineer
+govtech,2026-12-16,4009801201,,"Cybersecurity Engineer, On Premises Container Platform"
+govtech,2026-12-16,4009605201,,Cybersecurity Operations Specialist
+govtech,2026-12-16,4004304201,,Cybersecurity Plans (Deputy Director)
+govtech,2026-12-16,4010058201,,Cybersecurity Strategist
+govtech,2026-12-16,4004302201,,Cybersecurity Strategy (Deputy Director)
+govtech,2026-12-16,4007938201,,Cybersecurity Workforce Development
+govtech,2026-12-16,4003155201,,Data Engineer (MSF)
+govtech,2026-12-16,4003992201,,"Data Engineer, Data Practice"
+govtech,2026-12-16,4010524201,,"Data Scientist, Singpass"
+govtech,2026-12-16,4007223201,,"Deputy / Assistant Director, Design Management (Workplace Experience Programme)"
+govtech,2026-12-16,4008858201,,"Deputy / Assistant Director, Design Management - Case Central (MSF)"
+govtech,2026-12-16,4001721201,,"Deputy / Assistant Director, Design Management - TradeNet"
+govtech,2026-12-16,4009732201,,Deputy Director - Partnerships and Engagement
+govtech,2026-12-16,4003238201,,"Deputy Director / Assistant Director, Agency Success Programme Management - Government Productivity Engineering"
+govtech,2026-12-16,4001781201,,"Deputy Director for Product Management, Singapore Customs"
+govtech,2026-12-16,4001382201,,"Deputy Director, Design Management, Product Development Office"
+govtech,2026-12-16,4010540201,,"Deputy Director, Engineering Management (Cloud Programme)"
+govtech,2026-12-16,4005606201,,"Deputy Director, Engineering Management (Mobile-first Workplace Platform)"
+govtech,2026-12-16,4009594201,,"Deputy Director, Engineering Management (PDO Lead), Ministry of Social and Family Development"
+govtech,2026-12-16,4004306201,,"Deputy Director, Government Incident Reporting Ops"
+govtech,2026-12-16,4005363201,,"Deputy Director, Offensive Security"
+govtech,2026-12-16,4006406201,,"Deputy Director, Platform Engineering Management, TradeNet"
+govtech,2026-12-16,4008888201,,"Deputy Director/ Director Product Management, IHL Learning and Skills, MOE"
+govtech,2026-12-16,4010441201,,"Designer, AI Programme"
+govtech,2026-12-16,4010444201,,"Designer, AI Programme"
+govtech,2026-12-16,4010216201,,"Designer, Building and Construction Authority (BCA)"
+govtech,2026-12-16,4009954201,,"Designer, CIO Office"
+govtech,2026-12-16,4010213201,,"Designer, CORENET X (Building and Construction Authority)"
+govtech,2026-12-16,4005891201,,"Designer, Ministry of Foreign Affairs (MFA)"
+govtech,2026-12-16,4008749201,,"Designer, Outis - Enterprise Singapore"
+govtech,2026-12-16,4004791201,,"Designer, Parent Mission (MOE)"
+govtech,2026-12-16,4008615201,,"Director, HR Business Partner"
+govtech,2026-12-16,4010024201,,Engineering Director / Deputy Director (PDE)
+govtech,2026-12-16,4005870201,,Engineering Leader
+govtech,2026-12-16,4005486201,,"Engineering Manager / Technical Lead, Information Services Program (ISP)"
+govtech,2026-12-16,4001524201,,"Engineering Manager, Apps Product, DSP"
+govtech,2026-12-16,4010594201,,"Engineering Manager, Common Services"
+govtech,2026-12-16,4001495201,,"Engineering Manager, Judiciary (IPOS)"
+govtech,2026-12-16,4004116201,,"Engineering Manager, MCCY (MuslimSG)"
+govtech,2026-12-16,4006407201,,"Engineering Manager, Ministry of Social & Family Development"
+govtech,2026-12-16,4010598201,,"Engineering Manager, Platform Trust"
+govtech,2026-12-16,4006927201,,Finance Business Partner
+govtech,2026-12-16,4008706201,,HR Business Partner
+govtech,2026-12-16,16712904,005056a3-d347-1fe0-b099-c88576be0282,Lead / Senior / Product Designer (MOE - Teacher Productivity)
+govtech,2026-12-16,4007426201,,Lead / Senior Product Manager (MND)
+govtech,2026-12-16,4004778201,,"Lead / Senior Product Manager, AI Programme"
+govtech,2026-12-16,4001867201,,"Lead / Senior Product Manager, GoBusiness"
+govtech,2026-12-16,4007137201,,"Lead / Senior Product Manager, Ministry of Sustainability and the Environment (MSE)"
+govtech,2026-12-16,4005215201,,"Lead / Senior Product Manager, Regulatory Licensing (NEA)"
+govtech,2026-12-16,4007206201,,"Lead / Senior Product Manager, Republic of Singapore Air Force (RSAF)"
+govtech,2026-12-16,4008788201,,"Lead Communications & Marketing Manager, Digital Academy"
+govtech,2026-12-16,4008894201,,"Lead Curriculum Designer, Digital Academy"
+govtech,2026-12-16,4009734201,,Lead Cyber Threat Intelligence Analyst
+govtech,2026-12-16,4005033201,,Lead Cybersecurity Engineer
+govtech,2026-12-16,4004379201,,Lead Cybersecurity Incident Response Specialist
+govtech,2026-12-16,4008848201,,"Lead Designer, Attorney General's Chambers (AGC)"
+govtech,2026-12-16,4001715201,,"Lead Designer, Early Childhood System (MSF)"
+govtech,2026-12-16,4003065201,,"Lead Engineering Manager, Engagement and Case Management Programme"
+govtech,2026-12-16,4001865201,,Lead Product Manager
+govtech,2026-12-16,4003684201,,Lead Product Manager
+govtech,2026-12-16,4007292201,,Lead Product Manager (AGC)
+govtech,2026-12-16,4010135201,,Lead Product Manager (BCA)
+govtech,2026-12-16,4005760201,,Lead Product Manager (HSA)
+govtech,2026-12-16,4004647201,,Lead Product Manager (MLAW)
+govtech,2026-12-16,4010279201,,Lead Product Manager (MOE IHL AI Capability Enablement Team)
+govtech,2026-12-16,4004422201,,Lead Product Manager (MOH)
+govtech,2026-12-16,4004713201,,Lead Product Manager (SWDA)
+govtech,2026-12-16,4007889201,,Lead Product Manager - Ministry of Finance
+govtech,2026-12-16,4007936201,,"Lead Product Manager, AI Transformation, Ministry of Social & Family Development (MSF)"
+govtech,2026-12-16,4008792201,,"Lead Product Manager, Digital Academy"
+govtech,2026-12-16,4006013201,,"Lead Product Manager, GovTech Consulting"
+govtech,2026-12-16,4004022201,,"Lead Product Manager, HRMS Transformation & Modernisation"
+govtech,2026-12-16,4004837201,,"Lead Product Manager, Judiciary"
+govtech,2026-12-16,4010336201,,"Lead Product Manager, TradeNet"
+govtech,2026-12-16,4004322201,,"Lead Product Manager, eGreenGov"
+govtech,2026-12-16,4010244201,,Lead Product Ops (Judiciary)
+govtech,2026-12-16,4003971201,,Lead Technical Product Manager (STB)
+govtech,2026-12-16,4004694201,,"Lead, Cybersecurity Engineer, Singpass"
+govtech,2026-12-16,4004689201,,"Lead, Cybersecurity Operations Specialist, Singpass"
+govtech,2026-12-16,4009991201,,"Manager, Business Strategy, Operations and Planning (Developer Productivity Services)"
+govtech,2026-12-16,4004521201,,Ministry Chief Information Security Officer
+govtech,2026-12-16,4008747201,,"Network Infrastructure Engineer, DNS & Proxy"
+govtech,2026-12-16,4007446201,,Platform Infrastructure Engineer - Networking
+govtech,2026-12-16,4007032201,,"Platform Infrastructure Engineer, AISO"
+govtech,2026-12-16,4004429201,,"Principal / Software Engineer, Developer Productivity & Services Programme"
+govtech,2026-12-16,4010432201,,Principal Field Engineer
+govtech,2026-12-16,4004644201,,Principal Platform Infrastructure Engineer
+govtech,2026-12-16,4010529201,,Principal Platform Infrastructure Engineer
+govtech,2026-12-16,4005100201,,"Principal Product Manager, Developer Productivity"
+govtech,2026-12-16,4007221201,,"Principal Software Engineer, Engineering Effectiveness, Software Engineering Practice"
+govtech,2026-12-16,4006739201,,Product Engineer - Giant Robots Labs
+govtech,2026-12-16,4010590201,,Product Manager (ApplySG) - TPP
+govtech,2026-12-16,4009742201,,Product Manager (CIO)
+govtech,2026-12-16,4010282201,,Product Manager (CSC)
+govtech,2026-12-16,4004104201,,Product Manager (Cybersecurity)
+govtech,2026-12-16,4006768201,,Product Manager (Product Strategy Office)
+govtech,2026-12-16,4009766201,,"Product Manager, AI & Digital Workplace Experience (MOE)"
+govtech,2026-12-16,4005718201,,"Product Manager, AI Programme"
+govtech,2026-12-16,4010447201,,"Product Manager, AI Programme"
+govtech,2026-12-16,4005960201,,"Product Manager, AssuranceAI (AI Safety, Evaluation & Governance), AI Programme"
+govtech,2026-12-16,4004026201,,"Product Manager, Data Programme (MOE)"
+govtech,2026-12-16,4005105201,,"Product Manager, Excellence & Performance"
+govtech,2026-12-16,4001473201,,"Product Manager, Platform.AI, AI Programme"
+govtech,2026-12-16,4009551201,,Product Ops Lead (GeBiz)
+govtech,2026-12-16,4008811201,,Product Ops Specialist
+govtech,2026-12-16,4008819201,,Product Ops Specialist
+govtech,2026-12-16,4009740201,,Product Ops Specialist (CIO)
+govtech,2026-12-16,4007992201,,Product Ops Specialist (Singpass)
+govtech,2026-12-16,4007887201,,Product Policy Lead (MOH)
+govtech,2026-12-16,4008821201,,Product Policy Specialist (Trust & Safety)
+govtech,2026-12-16,4008638201,,"Senior / Data Scientist (Model Training and Evaluation) , Giant Robots Labs"
+govtech,2026-12-16,4010485201,,"Senior / Designer, Skills & Workforce Development Agency (SWDA)"
+govtech,2026-12-16,4004343201,,"Senior / Enterprise Software Specialist (Salesforce), Infocomm Media Development Authority"
+govtech,2026-12-16,4007067201,,Senior / Lead Product Manager (Data Programme)
+govtech,2026-12-16,4001741201,,Senior / Product Manager (AGD)
+govtech,2026-12-16,4001679201,,"Senior / Product Manager, Data Analytics (SC)"
+govtech,2026-12-16,4001881201,,"Senior / Software Engineer (Developer Productivity Platforms), Core Engineering Products"
+govtech,2026-12-16,4003994201,,Senior / Software Engineer (PA)
+govtech,2026-12-16,4006253201,,"Senior / Software Engineer , Civil Service College"
+govtech,2026-12-16,4005747201,,"Senior / Software Engineer, Developer Productivity & Services Programme"
+govtech,2026-12-16,4008756201,,"Senior / Software Engineer, Developer Productivity & Services Programme"
+govtech,2026-12-16,4008841201,,"Senior / Software Engineer, Developer Productivity & Services Programme"
+govtech,2026-12-16,4007797201,,"Senior / Software Engineer, MSF (Case Central)"
+govtech,2026-12-16,4007754201,,"Senior / Software Engineer, Skills and Workforce Development Agency (SWDA)"
+govtech,2026-12-16,4010533201,,Senior / Staff Platform Infrastructure Engineer
+govtech,2026-12-16,4010536201,,Senior / Staff Platform Infrastructure Engineer
+govtech,2026-12-16,4010222201,,"Senior / Systems Engineer, Smart Transport System (Smart City Technology Division)"
+govtech,2026-12-16,4009645201,,Senior AI Cybersecurity Engineer
+govtech,2026-12-16,4004059201,,Senior AI Security Consultant
+govtech,2026-12-16,4001690201,,"Senior Cybersecurity Engineer (Data Security), Department of Statistics"
+govtech,2026-12-16,4003957201,,Senior Cybersecurity Governance Specialist
+govtech,2026-12-16,4003979201,,Senior Cybersecurity Operations Specialist
+govtech,2026-12-16,4003983201,,Senior Cybersecurity Operations Specialist (Security Services)
+govtech,2026-12-16,4003807201,,Senior Data Engineer (GeBIZ X)
+govtech,2026-12-16,4007715201,,Senior Data Engineer (NEA)
+govtech,2026-12-16,4007476201,,"Senior Data Engineer, Data Platform, Singpass"
+govtech,2026-12-16,4010435201,,Senior Designer (MOE)
+govtech,2026-12-16,4006084201,,"Senior Designer, Accountant General's Department (AGD)"
+govtech,2026-12-16,4003232201,,"Senior Designer, Customs eServices"
+govtech,2026-12-16,4007204201,,"Senior Designer, Design Practice"
+govtech,2026-12-16,4007184201,,"Senior Designer, Judiciary"
+govtech,2026-12-16,4010343201,,"Senior Designer, LAND360 (Singapore Land Authority)"
+govtech,2026-12-16,4010209201,,"Senior Designer, Ministry of Law"
+govtech,2026-12-16,4010547201,,"Senior Designer, TradeNet"
+govtech,2026-12-16,4005568201,,"Senior Enterprise Software Specialist (ServiceNow), Ministry of National Development"
+govtech,2026-12-16,4007630201,,Senior HRIS / HR Technology Transformation
+govtech,2026-12-16,4008850201,,"Senior Manager / Assistant Director, AI Strategy"
+govtech,2026-12-16,4009915201,,"Senior Manager / Manager, Cybersecurity Partnerships"
+govtech,2026-12-16,4008627201,,"Senior Manager, Data Governance"
+govtech,2026-12-16,4005984201,,"Senior Manager, ICT & SS Auditor (MOE)"
+govtech,2026-12-16,4009947201,,"Senior Manager, Strategy & Policy (Singpass)"
+govtech,2026-12-16,4009597201,,"Senior Manager/ Assistant Director, ICT&SS Procurement (Technical Systems & Infrastructure)"
+govtech,2026-12-16,4003935201,,Senior Product Manager
+govtech,2026-12-16,4010165201,,Senior Product Manager (MOE)
+govtech,2026-12-16,4006312201,,Senior Product Manager (MOH)
+govtech,2026-12-16,4005502201,,Senior Product Manager (PA)
+govtech,2026-12-16,4004041201,,Senior Product Manager (SWDA)
+govtech,2026-12-16,4006301201,,Senior Product Manager (SWDA)
+govtech,2026-12-16,4010601201,,Senior Product Manager (SWDA)
+govtech,2026-12-16,4006924201,,Senior Product Manager (SportSG)
+govtech,2026-12-16,4007718201,,Senior Product Manager – Agentic Ecosystem (DPS)
+govtech,2026-12-16,4004175201,,"Senior Product Manager, CCYC"
+govtech,2026-12-16,4007996201,,"Senior Product Manager, Data Programme"
+govtech,2026-12-16,4009726201,,"Senior Product Manager, Ministry of Social and Family Development (MSF)"
+govtech,2026-12-16,4007553201,,Senior Product Ops Specialist (BCA)
+govtech,2026-12-16,4007998201,,Senior Product Ops Specialist (Giant Robot Lab)
+govtech,2026-12-16,4004170201,,Senior Product Ops Specialist (MOE)
+govtech,2026-12-16,4007430201,,Senior Product Ops Specialist (MOM)
+govtech,2026-12-16,4004414201,,Senior Product Ops Specialist (PA)
+govtech,2026-12-16,4007607201,,Senior Product Ops Specialist (SLA)
+govtech,2026-12-16,4003204201,,Senior Product Policy Specialist
+govtech,2026-12-16,4009667201,,"Senior Service Designer, TradeNet"
+govtech,2026-12-16,4010388201,,"Senior Software Engineer (Applied AI), MOE IHL AI Capability Enablement Team"
+govtech,2026-12-16,4005730201,,Senior Software Engineer (GovEntry)
+govtech,2026-12-16,4003222201,,Senior Software Engineer (MDDI)
+govtech,2026-12-16,4004091201,,"Senior Software Engineer (Reimagine Engineering), Software Engineering Practice"
+govtech,2026-12-16,4006308201,,"Senior Software Engineer , Singapore Land Authority"
+govtech,2026-12-16,4007616201,,"Senior Software Engineer, Attorney General's Chambers"
+govtech,2026-12-16,4004794201,,"Senior Software Engineer, Data Programme"
+govtech,2026-12-16,4007858201,,"Senior Software Engineer, Enterprise Singapore"
+govtech,2026-12-16,4007803201,,"Senior Software Engineer, Experimental Systems and Technology Lab (Ministry of Education)"
+govtech,2026-12-16,4007220201,,"Senior Software Engineer, GeBIZ X"
+govtech,2026-12-16,4006035201,,"Senior Software Engineer, Judiciary"
+govtech,2026-12-16,4008781201,,"Senior Software Engineer, MOF"
+govtech,2026-12-16,4008599201,,"Senior Software Engineer, MOM"
+govtech,2026-12-16,4006408201,,"Senior Software Engineer, Ministry of Social & Family Development"
+govtech,2026-12-16,4009566201,,"Senior Software Engineer, Ministry of Sustainability and Environment (MSE)"
+govtech,2026-12-16,4008896201,,"Senior Software Engineer, National Environment Agency (Meteorological Services)"
+govtech,2026-12-16,4008900201,,"Senior Software Engineer, National Environment Agency (Meteorological Services)"
+govtech,2026-12-16,4007664201,,"Senior Software Engineer, Public Service Division (PSD)"
+govtech,2026-12-16,4009783201,,"Senior Software Engineer, School Digital Experience Platforms"
+govtech,2026-12-16,4007749201,,"Senior Software Engineer, Singapore Exams & Assessment Board"
+govtech,2026-12-16,4007666201,,"Senior Software Engineer, Singapore Exams & Assessment Board (SEAB)"
+govtech,2026-12-16,4002025201,,"Senior Software Engineer, Singpass"
+govtech,2026-12-16,4001821201,,"Senior Software Engineer, Waste Management (NEA)"
+govtech,2026-12-16,4010219201,,"Senior Systems Engineer, Transport Intelligence (Smart City Technology Division)"
+govtech,2026-12-16,4004202201,,"Senior UX Designer, MUIS (CCYC)"
+govtech,2026-12-16,4006076201,,"Senior UX Designer, National Arts Council"
+govtech,2026-12-16,4007432201,,"Senior UX Designer, Tech Adoption Squad (MSE)"
+govtech,2026-12-16,4001907201,,"Senior/ Lead Cybersecurity Engineer, TradeNet"
+govtech,2026-12-16,4007063201,,Senior/ Lead Product Manager - Government on Commercial Cloud (GCC)
+govtech,2026-12-16,4006918201,,Senior/ Software Engineer - WINS (MOM)
+govtech,2026-12-16,4005722201,,"Senior/ Software Engineer, AI Programme"
+govtech,2026-12-16,4010266201,,"Senior/ Software Engineer, AI Programme"
+govtech,2026-12-16,4006216201,,Senior/Lead Product Manager (National Arts Council)
+govtech,2026-12-16,4007460201,,"Senior/Staff Software Engineer, Ministry of Education (Mobile Parents Gateway),"
+govtech,2026-12-16,4010414201,,"Software Engineer (Applied AI), MOE IHL AI Capability Enablement Team"
+govtech,2026-12-16,4005962201,,Software Engineer (Digital Society Product)
+govtech,2026-12-16,4009857201,,Software Engineer (Trust & Safety Group)
+govtech,2026-12-16,4005734201,,Software Engineer - Storage Infrastructure
+govtech,2026-12-16,4004456201,,"Software Engineer / Senior Software Engineer, AI Products & Platform, Ministry of Education"
+govtech,2026-12-16,4006956201,,"Software Engineer, Android, Singpass"
+govtech,2026-12-16,4007762201,,"Software Engineer, Attorney General's Chambers"
+govtech,2026-12-16,4001883201,,"Software Engineer, BizSG"
+govtech,2026-12-16,4005573201,,"Software Engineer, Elections Department Singapore"
+govtech,2026-12-16,4007329201,,"Software Engineer, Elections Department Singapore"
+govtech,2026-12-16,4008751201,,"Software Engineer, Kubernetes Platform"
+govtech,2026-12-16,4009710201,,"Software Engineer, MOM"
+govtech,2026-12-16,4008898201,,"Software Engineer, Ministry of Education (Parents Gateway)"
+govtech,2026-12-16,4010422201,,"Software Engineer, Ministry of Foreign Affairs"
+govtech,2026-12-16,4003973201,,"Software Engineer, Ministry of Law"
+govtech,2026-12-16,4009757201,,"Software Engineer, Ministry of Transport"
+govtech,2026-12-16,4004118201,,"Software Engineer, MuslimSG (MCCY)"
+govtech,2026-12-16,4001215201,,"Software Engineer, Singpass"
+govtech,2026-12-16,4005077201,,"Software Engineer, TradeNet"
+govtech,2026-12-16,4001579201,,"Software Engineering, Ministry of Education (Data Programme)"
+govtech,2026-12-16,4001903201,,"Staff / Principal Software Engineer, Consulting Practice"
+govtech,2026-12-16,4005822201,,"Staff / Principal Software Engineer, Ministry of Education"
+govtech,2026-12-16,4004842201,,Staff / Senior / Software Engineer - AI-enabled Products (National Environment Agency)
+govtech,2026-12-16,4007304201,,"Staff / Senior / Software Engineer, Ministry of Education"
+govtech,2026-12-16,4007745201,,"Staff / Senior Software Engineer, Ministry of Education"
+govtech,2026-12-16,4009596201,,Staff / Senior Systems Engineer (Sectoral Cyber-Physical Strategy)
+govtech,2026-12-16,4009636201,,"Staff Data Engineer, National Environment Agency (NEA)"
+govtech,2026-12-16,4001633201,,"Staff Enterprise Software Specialist (Salesforce), Infocomm Media Development Authority (IMDA)"
+govtech,2026-12-16,4010429201,,Staff Field Engineer
+govtech,2026-12-16,4003243201,,Staff Platform Infrastructure Engineer
+govtech,2026-12-16,4009998201,,Staff Software Engineer (PDE)
+govtech,2026-12-16,4009555201,,"Staff Software Engineer, Data Programme (DXD), Ministry of Education"
+govtech,2026-12-16,4003411201,,"Staff Software Engineer, Healthcare-Tech"
+govtech,2026-12-16,4007971201,,"Staff Software Engineer, Platform Engineering, TradeNet"
+govtech,2026-12-16,4006876201,,"Staff Software Engineer, RSAF"
+govtech,2026-12-16,4007287201,,Staff Software Engineer- Transaction Platforms Programme (TPP)
+govtech,2026-12-16,4006009201,,"Staff/ Senior Data Scientist, Multimodal AI, AI Practice"
+govtech,2026-12-16,4009591201,,Systems Engineer (OT Policy & Service Journey)
+govtech,2026-12-16,4005036201,,"Technical Lead, ECMP, BookingSG"
+govtech,2026-12-16,4010189201,,Threat Intelligence Analyst
+govtech,2026-12-16,4007712201,,"UX Designer, Health Promotion Board"
 htx,2026-09-03,17982583,005056a3-53e2-1fd1-a88f-98c44f491406,"CBRNE Scientist (Tuas Checkpoint), CBRNE COE  (2 -YR Contract)"
 htx,2026-09-03,17964985,005056a3-53e2-1fd1-a787-19d2f0e2b403,"Deputy Director, AI R&D (LLM & Multimodal AI), Q Team CoE"
 htx,2026-09-03,17942461,005056a3-d347-1fe1-a7f0-12b46c1bc2b8,"Deputy Director, AI R&D (Language AI), xData"
@@ -868,3 +1158,98 @@ htx,2026-12-01,18198746,005056a3-53e2-1fd1-b8fb-7583b935340d,"Senior Procurement
 htx,2026-12-01,18228389,005056a3-53e2-1fd1-b8de-4c41832cb40d,Senior Specialist/ Specialist (B&I – Project Management)
 htx,2026-12-01,17960154,005056a3-53e2-1fd1-b8f8-669bb9fbd40d,"Snr/Asst Director, Cyber Crisis Preparedness, Technology & Logistics Policy Div"
 htx,2026-12-01,18240899,005056a3-53e2-1fd1-b9f5-89351b63540d,"Specialist/Senior Specialist (Technical Competency & Course Management), HR, HTX"
+htx,2026-12-16,18185581,005056a3-d347-1fe1-bbe6-dc87312dc2c7,"Assistant Director, Capability Development, Technology Policy Group"
+htx,2026-12-16,18253249,005056a3-d347-1fe1-bb8b-a8b8b564a2c7,"Blast Engineer (Structural Engineer), PSS CoE (PED)"
+htx,2026-12-16,18277613,005056a3-d347-1fe1-bcdb-7c815cd9e2c7,"Data Scientist / Senior Data Scientist, Optimisation, Risk Sensemaking Analytics"
+htx,2026-12-16,17964985,005056a3-d347-1fe1-bbe6-e4224300c2c7,"Deputy Director, AI R&D (LLM & Multimodal AI), Q Team CoE"
+htx,2026-12-16,18277703,005056a3-d347-1fe1-bcdb-b1e7fa27e2c7,"Deputy Director, AI R&D (Language AI), xData"
+htx,2026-12-16,17965944,005056a3-d347-1fe1-bbe6-d92c541862c7,"Deputy Director, AI Security & Research, xCyber"
+htx,2026-12-16,18287328,005056a3-53e2-1fd1-bda4-f96c7981540e,"Deputy Director, AI Software Engineering, AI Products"
+htx,2026-12-16,17966799,005056a3-d347-1fe1-bbe6-cfafc24a82c7,"Engineer / Lead Engineer (AI Solutions & Design), AI Central"
+htx,2026-12-16,18226388,005056a3-53e2-1fd1-b8c9-7ca4da18f40d,"Engineer / Lead Engineer, R&T, Aerial Systems, RAUS CoE"
+htx,2026-12-16,18226469,005056a3-53e2-1fd1-b8c9-cf6cabc4d40d,"Engineer / Lead Engineer, Systems Engineering, Aerial Systems, RAUS CoE"
+htx,2026-12-16,18228397,005056a3-53e2-1fd1-b8de-8115a3a7340d,"Engineer / Lead Engineer, Systems Engineering, R&T, Marine Systems, RAUS CoE"
+htx,2026-12-16,17862228,005056a3-d347-1fe1-bbe6-aa51956082c7,"Engineer / Lead Engineer, Vision-AI R&D (AI Imaging), S&S CoE"
+htx,2026-12-16,18277621,005056a3-d347-1fe1-bcdb-8f769362e2c7,"Head (AI Software Engineering), AI Products"
+htx,2026-12-16,18126708,005056a3-d347-1fe1-bbe6-e0c3c62602c7,"Head (Product Management), AI Products, HTxAI"
+htx,2026-12-16,17684668,005056a3-d347-1fe1-bbe6-c55b010a42c7,"Head (Product Management), AI Products, xDigital"
+htx,2026-12-16,18287332,005056a3-53e2-1fd1-bda5-16b91584740e,"Head, Agentic Coding Platform, xCloud"
+htx,2026-12-16,17778089,005056a3-d347-1fe1-bbe6-e7dc2f3e82c7,"Head, Cyber Development & Research, AI Security & Research, xCyber"
+htx,2026-12-16,17966009,005056a3-d347-1fe1-bbe6-f210e702e2c7,"Head, Cyber Threat Hunting, Tech Ops, xCyber"
+htx,2026-12-16,17578693,005056a3-d347-1fe1-bbe6-eb6b47d802c7,"Head, Cyber Threat Intelligence, Tech Ops, xCyber"
+htx,2026-12-16,18278134,005056a3-d347-1fe1-bcdd-5f86c84c22c7,"Head, Embodied AI R&D, 3i, RAUS CoE"
+htx,2026-12-16,18301751,005056a3-d347-1fe1-be9f-46b7487242c7,"Head, Engineering, xCode"
+htx,2026-12-16,18301759,005056a3-d347-1fe1-be9f-5bb7c41ac2c7,"Head, Product Management, xCode"
+htx,2026-12-16,18301766,005056a3-d347-1fe1-be9f-6670a65022c7,"Head, Strategic Planning and Coordination, xCode"
+htx,2026-12-16,17994332,005056a3-d347-1fe1-bbe6-b234e05202c7,"Lead Engineer / Engineer (Product and Digital Transformation), Content Platform,"
+htx,2026-12-16,18277861,005056a3-d347-1fe1-bcdc-5c86159d42c7,"Lead Engineer / Engineer Agentic Platform, AI Platform, xCloud"
+htx,2026-12-16,18261060,005056a3-53e2-1fd1-bbc5-d0d6a9c5d40e,"Lead Engineer / Engineer – Embodied AI Research & Development, 3i, RAUS COE"
+htx,2026-12-16,18228676,005056a3-53e2-1fd1-b8e0-5af2a200940d,"Lead Engineer / Engineer – Vehicle and Weapon Network Systems, VWS CoE"
+htx,2026-12-16,17799006,005056a3-d347-1fe1-bbe6-a112d6c9c2c7,"Lead Engineer / Engineer, AI Agent Engineer, Programme Planning Office"
+htx,2026-12-16,18109888,005056a3-d347-1fe1-bbe6-f56dd37742c7,"Lead Engineer / Engineer, AI Assurance, AI Central"
+htx,2026-12-16,18240917,005056a3-d347-1fe1-b9f5-a2d57617a2c6,"Lead Engineer / Engineer, AI Engineering, AI Products, Q Team CoE"
+htx,2026-12-16,18240832,005056a3-d347-1fe1-b9f5-2db515c982c6,"Lead Engineer / Engineer, AI R&D (LLM Alignment & Product), Q Team CoE"
+htx,2026-12-16,18240791,005056a3-d347-1fe1-b9f4-cce0ab30a2c6,"Lead Engineer / Engineer, AI R&D (LLM Post Training), Q Team CoE"
+htx,2026-12-16,17814349,005056a3-d347-1fe1-bbe6-eee7464cc2c7,"Lead Engineer / Engineer, AI Training & Competency, AI Central"
+htx,2026-12-16,18226530,005056a3-53e2-1fd1-b8df-ee053ae9140d,"Lead Engineer / Engineer, Counter-Unmanned Systems, RAUS CoE"
+htx,2026-12-16,18228385,005056a3-53e2-1fd1-b8e0-1a599cd2940d,"Lead Engineer / Engineer, Ground Systems, RAUS COE"
+htx,2026-12-16,18273153,005056a3-53e2-1fd1-bcbc-d66db5fed40e,"Lead Engineer / Engineer, Protective Infrastructure, PED, PSS CoE"
+htx,2026-12-16,18226757,005056a3-53e2-1fd1-b8cb-bf9200f2940d,"Lead Engineer / Engineer, R&T, Robotics, Ground Systems, RAUS CoE"
+htx,2026-12-16,18286630,005056a3-53e2-1fd1-bd9f-98288073b40e,"Lead Engineer / Engineer, Vision-AI R&D (AI Imaging), S&S CoE"
+htx,2026-12-16,18277922,005056a3-d347-1fe1-bcdc-ac51d92322c7,"Lead Engineer/ Engineer, (Network/ App Infra & Endpoint), Infra, xCDI"
+htx,2026-12-16,18268041,005056a3-d347-1fe1-bbf7-50564711a2c7,"Lead Engineer/ Engineer, Central Services, ICT Infra"
+htx,2026-12-16,18268084,005056a3-d347-1fe1-bbf7-6a5820eae2c7,"Lead Engineer/ Engineer, Civil Defence ICT Infra, ICT Infra Sustainment Centre"
+htx,2026-12-16,18277918,005056a3-d347-1fe1-bcdc-9e16efa242c7,"Lead Engineer/ Engineer, DevSecOps, AI Platform, xCloud"
+htx,2026-12-16,18277662,005056a3-d347-1fe1-bcdb-9e2a6bc2e2c7,"Lead Engineer/ Engineer, Hybrid Cloud Excellence, Cloud Engineering, xCloud"
+htx,2026-12-16,18268082,005056a3-d347-1fe1-bbf7-66c75ff302c7,"Lead Engineer/ Engineer, IT Services Ops, Central Services, ICT Infra"
+htx,2026-12-16,18268039,005056a3-d347-1fe1-bbf7-4ba8408d62c7,"Lead Engineer/ Engineer, Immigration & Checkpoints Infrastructure & Security"
+htx,2026-12-16,18268047,005056a3-d347-1fe1-bbf7-586396b102c7,"Lead Engineer/ Engineer, Joint Application Infrastructure Services"
+htx,2026-12-16,18268086,005056a3-d347-1fe1-bbf7-6f580aadc2c7,"Lead Engineer/ Engineer, Joint DC Ops, Joint ICT Infra, ICT Infra"
+htx,2026-12-16,18277857,005056a3-d347-1fe1-bcdc-54c2981ee2c7,"Lead Engineer/ Engineer, MLOps & AI Inference, AI Platform, xCloud"
+htx,2026-12-16,18268080,005056a3-d347-1fe1-bbf7-62ae7a4ac2c7,"Lead Engineer/ Engineer, Operations and Policy, STRMO"
+htx,2026-12-16,18268088,005056a3-d347-1fe1-bbf7-728c35e522c7,"Lead Engineer/ Engineer, Ops Systems Engineering, Ops Systems [Post 1]"
+htx,2026-12-16,18268045,005056a3-d347-1fe1-bbf7-544924d122c7,"Lead Engineer/ Engineer, Ops Systems Sustainment Centre"
+htx,2026-12-16,18268076,005056a3-d347-1fe1-bbf7-5bfc0795e2c7,"Lead Engineer/ Engineer, Policing Services, Ops Systems Sustainment Centre"
+htx,2026-12-16,18146193,005056a3-d347-1fe1-bbe6-cc70dcbce2c7,"Lead Engineer/ Engineer, Product Management, AI Products, HTxAI"
+htx,2026-12-16,18277976,005056a3-d347-1fe1-bcdc-b2b7900c22c7,"Lead Engineer/ Engineer, Security Platform, Security Development, xCDI"
+htx,2026-12-16,18277855,005056a3-d347-1fe1-bcdc-443cd98922c7,"Lead Engineer/ Engineer, Transmission & Transport, Mobile Core, xCDI"
+htx,2026-12-16,18277617,005056a3-d347-1fe1-bcdb-87d06171e2c7,"Lead Engineer/ Engineering, Software Engineering, AI Products, HTxAI"
+htx,2026-12-16,17753312,005056a3-d347-1fe1-bbe6-ba18d28b02c7,"Lead Engineer/Engineer, AI Engineering, AI Products, xDigital"
+htx,2026-12-16,18301853,005056a3-d347-1fe1-be9f-a1269a50e2c7,"Lead Engineer/Engineer, Agile Development, ICPMC"
+htx,2026-12-16,18277806,005056a3-d347-1fe1-bcdc-0effc387a2c7,"Lead Engineer/Engineer, Cloud Adoption, Cloud Programme, xCloud"
+htx,2026-12-16,18301821,005056a3-d347-1fe1-be9f-946c255722c7,"Lead Engineer/Engineer, Coastal Systems, Ops System Engineering, PPMC"
+htx,2026-12-16,18301805,005056a3-d347-1fe1-be9f-7b2b3a2062c7,"Lead Engineer/Engineer, Digitalisation (Product Management), CDPMC"
+htx,2026-12-16,18261037,005056a3-d347-1fe1-bbc5-e7c961ed62c7,"Lead Engineer/Engineer, Digitalisation Implementalisation, xDigital"
+htx,2026-12-16,18301772,005056a3-d347-1fe1-be9f-702ff47ca2c7,"Lead Engineer/Engineer, Engineering, xCode"
+htx,2026-12-16,18301824,005056a3-d347-1fe1-be9f-9e91708362c7,"Lead Engineer/Engineer, Identity, Analytics & Automation, ICPMC"
+htx,2026-12-16,18301813,005056a3-d347-1fe1-be9f-8287efce22c7,"Lead Engineer/Engineer, Infra, Intelligence Operational System & Infra, IPMC"
+htx,2026-12-16,18301815,005056a3-d347-1fe1-be9f-870107b2e2c7,"Lead Engineer/Engineer, Intelligence Devt, Intelligence Technology, Intel PMC"
+htx,2026-12-16,18301807,005056a3-d347-1fe1-be9f-7f405809c2c7,"Lead Engineer/Engineer, MHQ Digital Solutions, MTPMC"
+htx,2026-12-16,18301724,005056a3-d347-1fe1-be9f-42ad83d902c7,"Lead Engineer/Engineer, Product Design, xCode"
+htx,2026-12-16,18301722,005056a3-d347-1fe1-be9f-3df16a1f42c7,"Lead Engineer/Engineer, Product Management, xCode"
+htx,2026-12-16,18301803,005056a3-d347-1fe1-be9f-77f4f5a0a2c7,"Lead Engineer/Engineer, Programme Management Centre, PMG"
+htx,2026-12-16,17962555,005056a3-d347-1fe1-bbe6-bfea4dc042c7,"Lead Engineer/Engineer, Security-By-Design, CISO Office, xCyber"
+htx,2026-12-16,18301817,005056a3-d347-1fe1-be9f-8cbdde11e2c7,"Lead Engineer/Engineer, Software Development, Data, Intel PMC"
+htx,2026-12-16,18301819,005056a3-d347-1fe1-be9f-9112614762c7,"Lead Engineer/Engineer, Software Development, QA, Intel PMC"
+htx,2026-12-16,17945000,005056a3-d347-1fe1-bbe6-b66cac8bc2c7,"Lead Engineer/Engineer, Software Engineering, AI Products, xDigital"
+htx,2026-12-16,18301768,005056a3-d347-1fe1-be9f-6ca2478d62c7,"Lead Engineer/Engineer, Standards & Governance, xCode"
+htx,2026-12-16,18271756,005056a3-d347-1fe1-bca9-2d90606b22c7,"Lead Engineer/Engineer, Systems Management, HTSC Operations"
+htx,2026-12-16,18268078,005056a3-d347-1fe1-bbf7-5ef3bdc382c7,"Lead/Engineer, Immigration & Checkpoints Infras & Security, ICT Infra (Post 2)"
+htx,2026-12-16,18277818,005056a3-d347-1fe1-bcdc-2553f06cc2c7,"Lead/Engineer, Sensemaking Application, Sensors & Sensemaking Masterplan"
+htx,2026-12-16,18277674,005056a3-d347-1fe1-bcdb-aa3b69edc2c7,"Lead/Engineer, Sensor Deployment, Wireless Access & Sensor Deployment, xCDI"
+htx,2026-12-16,18277814,005056a3-d347-1fe1-bcdc-1686c18202c7,"Lead/Engineer, Wireless & Fixed Access, Wireless Access & Sensor Deployment,xCDI"
+htx,2026-12-16,18233606,005056a3-53e2-1fd1-b992-e78fe562140d,"Manager / Senior Manager (Media), Strategic Comms"
+htx,2026-12-16,18233604,005056a3-53e2-1fd1-b992-dde26c2e740d,"Manager / Senior Manager (Resource Plans & Organisation), Plans & Strategy"
+htx,2026-12-16,18301737,005056a3-53e2-1fd1-be9f-3d44541c540e,"Manager / Senior Manager (Resource Plans & Organisation), Plans & Strategy"
+htx,2026-12-16,18233365,005056a3-53e2-1fd1-b991-bbb243dcf40d,"Manager/Senior Manager, Content and Media, Strategic Communications"
+htx,2026-12-16,18301690,005056a3-53e2-1fd1-be9f-0c310dde740e,"Manager/Senior Manager, Content and Media, Strategic Communications"
+htx,2026-12-16,18276149,005056a3-53e2-1fd1-bcd4-b1fc0c1b340e,"Manager/Senior Manager, Forensics Sensemaking, Integrated Forensics Service"
+htx,2026-12-16,18234203,005056a3-53e2-1fd1-b997-1699f8ad140d,"Manager/Senior Manager, Workspace Experience, Corporate & Finance"
+htx,2026-12-16,18301843,005056a3-53e2-1fd1-be9f-c9aedb7bb40e,"Manager/Senior Manager, Workspace Experience, Corporate & Finance"
+htx,2026-12-16,18301774,005056a3-d347-1fe1-be9f-731e90a902c7,"Principal Engineer (Solution Architect), Engineering, xCode"
+htx,2026-12-16,17984717,005056a3-d347-1fe1-bbe6-d5d5e24482c7,"Senior Manager (Critical Systems Governance/ Cybersecurity Directorate), Technol"
+htx,2026-12-16,18233373,005056a3-53e2-1fd1-b991-c55a3c46540d,"Senior Manager, (Internal Comms & Engagement), Strategic Communications"
+htx,2026-12-16,18267733,005056a3-d347-1fe1-bbf5-c1d6798ea2c7,"Senior Procurement Specialist/ Procurement Specialist, Central Procurement Offic"
+htx,2026-12-16,17960154,005056a3-d347-1fe1-bbe6-c901e7ab02c7,"Snr/Asst Director, Cyber Crisis Preparedness, Technology & Logistics Policy Div"
+htx,2026-12-16,18240899,005056a3-53e2-1fd1-b9f5-89351b63540d,"Specialist/Senior Specialist (Technical Competency & Course Management), HR, HTX"
+htx,2026-12-16,18296119,005056a3-53e2-1fd1-bdf4-1ee25d30b40e,"Sr Manager/Manager (Media Relations), Strategic Comms"

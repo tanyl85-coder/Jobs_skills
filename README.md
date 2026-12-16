@@ -8,7 +8,7 @@ read for the skills, seniority and role families they name. Everything here is g
 three standard-library Python scripts, so any figure can be traced back to a posting and
 reproduced with one command.
 
-**Latest pull: 1 December 2026** — HTX 89 postings, GovTech 264, DSTA 14.
+**Latest pull: 16 December 2026** — HTX 95 postings, GovTech 278, DSTA 12.
 
 ## Start here
 
@@ -53,9 +53,9 @@ re-read it against the new numbers and date any correction rather than quietly r
 
 - **Upstream**: [opengovsg/careersgovsg-jobs-data](https://github.com/opengovsg/careersgovsg-jobs-data),
   a GitHub Action that mirrors listings from the Careers@Gov public endpoints.
-- **Snapshots**: latest 1 Dec 2026 (HTX 89, GovTech 264, DSTA 14, out of 1,923 postings
-  across government). History in `snapshots.csv`: HTX from 3 Sep 2026 (four pulls), GovTech
-  and DSTA from 27 Sep 2026 (two pulls).
+- **Snapshots**: latest 16 Dec 2026 (HTX 95, GovTech 278, DSTA 12, out of 2,169 postings
+  across government). History in `snapshots.csv`: HTX from 3 Sep 2026 (five pulls), GovTech
+  and DSTA from 27 Sep 2026 (three pulls).
 - **Derived here, not upstream**: `url`, `startDateIso`, `closingDateIso`, `daysToClose`, and
   everything in the skills, comparison and dashboard files. All other fields pass through
   unchanged.
@@ -65,7 +65,7 @@ re-read it against the new numbers and date any correction rather than quietly r
 ## Before you compare agencies
 
 - **Posting count is not hiring volume.** Agencies route different shares of hiring through
-  Careers@Gov. DSTA's 14 postings, half of them corporate, are not a window into its
+  Careers@Gov. DSTA's 12 postings, half of them corporate, are not a window into its
   engineering demand.
 - **The platforms differ.** GovTech posts through Greenhouse, which leaves field, employment
   type and closing date empty and puts the whole posting in one HTML block. Comparisons
@@ -98,7 +98,7 @@ side**, what officers can demonstrably do, read out of their own appraisal text.
 Holding the two against each other is useful in two ways and misleading in a third:
 
 - **As a sanity check on extraction.** If a supply-side skills view barely overlaps with the
-  vocabulary of 367 live postings, the problem is more likely the extractor or the taxonomy
+  vocabulary of 385 live postings, the problem is more likely the extractor or the taxonomy
   than the workforce.
 - **As a taxonomy input, not a taxonomy.** Posting language is written to attract. It leans
   towards what is fashionable and easy to name.
